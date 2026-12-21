@@ -2,10 +2,1179 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=patient.html">
-    <title>Redirecting to Patient Mobile Portal...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="ระบบคิวอัจฉริยะ เพื่อการดูแลที่อบอุ่น - Smart Hospital Mobile Queue">
+    <title>ระบบคิวอัจฉริยะ เพื่อการดูแลที่อบอุ่น | Smart Hospital Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mode-switcher.css?v=20261018">
+    <link rel="stylesheet" href="mobile.css?v=20261018">
 </head>
-<body>
-    <p>กำลังนำคุณไปยังหน้าระบบคนไข้บนมือถือ... <a href="patient.html">คลิกที่นี่หากไม่เปลี่ยนหน้าอัตโนมัติ</a></p>
+<body class="mobile-body">
+    <!-- Desktop Simulator Frame Toggle Controls (Only shows on wide desktop screens) -->
+    <div class="desktop-view-controls" id="desktop-controls">
+        <div class="view-control-info">
+            <span class="view-device-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <span>มุมมองแอพมือถือผู้ป่วย (Mobile Queue App)</span>
+        </div>
+        <div class="view-toggle-btns">
+            <button type="button" class="btn-view-toggle active" id="btn-device-frame" onclick="toggleViewMode('frame')">
+                <span>กรอบมือถือ (Device Frame)</span>
+            </button>
+            <button type="button" class="btn-view-toggle" id="btn-full-width" onclick="toggleViewMode('full')">
+                <span>เต็มหน้าจอ (Full Width)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Mobile Device Wrapper Container -->
+    <div class="mobile-outer-container" id="mobile-outer">
+        <div class="smartphone-frame home-tab-active" id="smartphone-frame">
+            <!-- Smartphone Notch / Dynamic Island Header -->
+            <div class="phone-notch-bar">
+                <div class="phone-speaker"></div>
+                <div class="phone-camera"></div>
+            </div>
+
+
+
+            <!-- Mobile Scrollable Main Content -->
+            <main class="mobile-main-scroll" id="mobile-main-scroll">
+                
+                <!-- ==================== TAB 0: หน้าหลัก (HOME VIEW FROM IMAGE) ==================== -->
+                <section class="mobile-tab-view active" id="view-home">
+                    <div class="patient-home-container">
+                        
+                        <!-- Top Date Pill -->
+                        <div class="home-date-pill">
+                            <span class="home-green-dot"></span>
+                            <span id="home-date-text">วันศุกร์ที่ 06 สิงหาคม 2569</span>
+                        </div>
+
+                        <!-- Greeting Title & Subtitle -->
+                        <div class="home-greeting-block">
+                            <h1 class="home-patient-name" id="home-greeting-name">สวัสดี, คุณสมศักดิ์</h1>
+                            <p class="home-patient-sub">ติดตามขั้นตอนการรับบริการของคุณวันนี้แบบเรียลไทม์</p>
+                        </div>
+
+                        <!-- Main Card 1: QR Code สำหรับตู้ Kios -->
+                        <div class="kiosk-qr-pass-card">
+                            <!-- Header Row of Card -->
+                            <div class="pass-card-header">
+                                <div class="pass-tag-pill">
+                                    <span class="pass-dot"></span>
+                                    <span>QR Code สำหรับตู้ Kios</span>
+                                </div>
+                                <span class="pass-sub-text">จุดลงทะเบียน</span>
+                            </div>
+
+                            <!-- Alert Notice Box (Pinkish-red) -->
+                            <div class="pass-alert-box">
+                                <div class="pass-alert-icon">!</div>
+                                <div class="pass-alert-text">
+                                    <strong class="pass-alert-title">โปรดไปที่ตู้ Kios เพื่อยืนยันตัวตน</strong>
+                                    <p class="pass-alert-desc">09 สิงหาคม 2569 มาก่อนเวลา 14:30 น. อย่างน้อย 30 นาที</p>
+                                </div>
+                            </div>
+
+                            <!-- Big Crisp QR Code Section -->
+                            <div class="pass-qr-display-wrap">
+                                <div class="pass-qr-white-box">
+                                    <!-- Crisp SVG QR Code -->
+                                    <svg class="pass-qr-svg" viewBox="0 0 160 160" width="180" height="180">
+                                        <rect width="160" height="160" fill="#FFFFFF"/>
+                                        <!-- Top-Left Corner -->
+                                        <rect x="10" y="10" width="38" height="38" fill="#000000" rx="3"/>
+                                        <rect x="16" y="16" width="26" height="26" fill="#FFFFFF" rx="2"/>
+                                        <rect x="22" y="22" width="14" height="14" fill="#000000" rx="1"/>
+                                        <!-- Top-Right Corner -->
+                                        <rect x="112" y="10" width="38" height="38" fill="#000000" rx="3"/>
+                                        <rect x="118" y="16" width="26" height="26" fill="#FFFFFF" rx="2"/>
+                                        <rect x="124" y="22" width="14" height="14" fill="#000000" rx="1"/>
+                                        <!-- Bottom-Left Corner -->
+                                        <rect x="10" y="112" width="38" height="38" fill="#000000" rx="3"/>
+                                        <rect x="16" y="118" width="26" height="26" fill="#FFFFFF" rx="2"/>
+                                        <rect x="22" y="124" width="14" height="14" fill="#000000" rx="1"/>
+                                        <!-- Alignment Pattern -->
+                                        <rect x="114" y="114" width="22" height="22" fill="#000000" rx="2"/>
+                                        <rect x="118" y="118" width="14" height="14" fill="#FFFFFF" rx="1"/>
+                                        <rect x="122" y="122" width="6" height="6" fill="#000000"/>
+                                        <!-- Timing Patterns -->
+                                        <rect x="54" y="26" width="6" height="6" fill="#000000"/>
+                                        <rect x="66" y="26" width="6" height="6" fill="#000000"/>
+                                        <rect x="78" y="26" width="6" height="6" fill="#000000"/>
+                                        <rect x="90" y="26" width="6" height="6" fill="#000000"/>
+                                        <rect x="102" y="26" width="6" height="6" fill="#000000"/>
+                                        <rect x="26" y="54" width="6" height="6" fill="#000000"/>
+                                        <rect x="26" y="66" width="6" height="6" fill="#000000"/>
+                                        <rect x="26" y="78" width="6" height="6" fill="#000000"/>
+                                        <rect x="26" y="90" width="6" height="6" fill="#000000"/>
+                                        <rect x="26" y="102" width="6" height="6" fill="#000000"/>
+                                        <!-- Data Blocks -->
+                                        <rect x="54" y="12" width="6" height="8" fill="#000000"/>
+                                        <rect x="66" y="12" width="12" height="6" fill="#000000"/>
+                                        <rect x="84" y="14" width="6" height="6" fill="#000000"/>
+                                        <rect x="96" y="12" width="10" height="6" fill="#000000"/>
+                                        <rect x="54" y="38" width="18" height="6" fill="#000000"/>
+                                        <rect x="78" y="38" width="12" height="12" fill="#000000"/>
+                                        <rect x="96" y="38" width="8" height="6" fill="#000000"/>
+                                        <rect x="110" y="54" width="6" height="14" fill="#000000"/>
+                                        <rect x="122" y="54" width="12" height="6" fill="#000000"/>
+                                        <rect x="138" y="54" width="8" height="12" fill="#000000"/>
+                                        <rect x="12" y="54" width="8" height="6" fill="#000000"/>
+                                        <rect x="12" y="66" width="6" height="12" fill="#000000"/>
+                                        <rect x="14" y="84" width="6" height="6" fill="#000000"/>
+                                        <rect x="12" y="96" width="8" height="10" fill="#000000"/>
+                                        <rect x="38" y="54" width="8" height="18" fill="#000000"/>
+                                        <rect x="54" y="54" width="18" height="12" fill="#000000"/>
+                                        <rect x="66" y="72" width="18" height="18" fill="#000000"/>
+                                        <rect x="90" y="66" width="14" height="6" fill="#000000"/>
+                                        <rect x="90" y="78" width="6" height="18" fill="#000000"/>
+                                        <rect x="102" y="72" width="12" height="12" fill="#000000"/>
+                                        <rect x="120" y="72" width="6" height="18" fill="#000000"/>
+                                        <rect x="132" y="72" width="16" height="6" fill="#000000"/>
+                                        <rect x="138" y="84" width="10" height="18" fill="#000000"/>
+                                        <rect x="38" y="78" width="18" height="12" fill="#000000"/>
+                                        <rect x="38" y="96" width="12" height="8" fill="#000000"/>
+                                        <rect x="54" y="96" width="6" height="18" fill="#000000"/>
+                                        <rect x="66" y="96" width="18" height="8" fill="#000000"/>
+                                        <rect x="90" y="102" width="18" height="8" fill="#000000"/>
+                                        <rect x="102" y="96" width="6" height="6" fill="#000000"/>
+                                        <rect x="114" y="96" width="14" height="6" fill="#000000"/>
+                                        <rect x="134" y="96" width="12" height="12" fill="#000000"/>
+                                        <rect x="54" y="120" width="8" height="18" fill="#000000"/>
+                                        <rect x="68" y="114" width="14" height="6" fill="#000000"/>
+                                        <rect x="68" y="126" width="8" height="12" fill="#000000"/>
+                                        <rect x="82" y="120" width="12" height="18" fill="#000000"/>
+                                        <rect x="100" y="120" width="8" height="10" fill="#000000"/>
+                                        <rect x="96" y="136" width="12" height="6" fill="#000000"/>
+                                        <rect x="142" y="120" width="8" height="18" fill="#000000"/>
+                                        <rect x="114" y="142" width="18" height="6" fill="#000000"/>
+                                        <rect x="138" y="142" width="12" height="6" fill="#000000"/>
+                                        <rect x="54" y="142" width="18" height="6" fill="#000000"/>
+                                        <rect x="78" y="142" width="12" height="6" fill="#000000"/>
+                                    </svg>
+                                </div>
+                                <span class="pass-qr-subtext">สแกนบาร์โค้ดที่กล้องตู้ Kios อัตโนมัติ</span>
+                            </div>
+
+                            <!-- Bottom Dark Teal Guide Banner -->
+                            <div class="pass-guide-banner" onclick="openKioskGuideModal()">
+                                <div class="guide-banner-left">
+                                    <div class="guide-icon-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="guide-text-wrap">
+                                        <strong class="guide-title">ขั้นตอนการสแกน QR Code ที่ตู้ Kios</strong>
+                                        <span class="guide-desc">คู่มือการสแกน QR Code เพื่อยืนยันตัวตนที่ตู้ Kios</span>
+                                    </div>
+                                </div>
+                                <div class="guide-chevron">›</div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: นัดหมายครั้งถัดไป -->
+                        <div class="home-section-wrap">
+                            <h3 class="home-section-title">นัดหมายครั้งถัดไป</h3>
+
+                            <div class="next-appt-card">
+                                <div class="next-appt-top">
+                                    <div class="appt-status-tag">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <span>ยืนยันนัดตรวจแล้ว</span>
+                                    </div>
+                                    <span class="appt-code-label">รหัส: APT-9921</span>
+                                </div>
+
+                                <div class="next-appt-doctor-row">
+                                    <img src="doctor_consult_thumb.jpg" alt="Doctor" class="next-appt-avatar">
+                                    <div class="next-appt-info">
+                                        <h4 class="next-appt-dept">อายุรกรรม</h4>
+                                        <span class="next-appt-building">อาคาร 7 ชั้น 2</span>
+                                    </div>
+                                </div>
+
+                                <div class="next-appt-schedule-box">
+                                    <div class="schedule-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" class="schedule-icon">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>09 สิงหาคม 2569 • 14:30 - 15:30 น.</span>
+                                    </div>
+                                    <div class="schedule-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" class="schedule-icon">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                        <span>อาคารเฉลิมพระเกียรติ ชั้น 2 คลินิกอายุรกรรม 02</span>
+                                    </div>
+                                </div>
+
+                                <div class="next-appt-action-row">
+                                    <button type="button" class="btn-view-appt-details" onclick="switchMobileNav('view-appointments')">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle; margin-right:4px;">
+                                            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                                            <rect x="7" y="7" width="10" height="10"></rect>
+                                        </svg>
+                                        <span>ดูใบนัดหมาย (E-Ticket / QR Code)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: บริการด่วน (Quick Actions) -->
+                        <div class="home-section-wrap">
+                            <div class="section-header-row">
+                                <h3 class="home-section-title">บริการด่วน (Quick Actions)</h3>
+                                <span class="section-hint-text">เลือกใช้งาน</span>
+                            </div>
+
+                            <div class="quick-actions-list">
+                                <!-- Action 1: นัดหมายการตรวจ -->
+                                <div class="quick-action-item" onclick="handleQuickAppointmentAction()">
+                                    <div class="quick-icon-wrap teal-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                    </div>
+                                    <div class="quick-content-wrap">
+                                        <strong class="quick-title">นัดหมายการตรวจ</strong>
+                                        <span class="quick-desc">จองคิวล่วงหน้า / ดูใบนัด</span>
+                                    </div>
+                                    <div class="quick-arrow">›</div>
+                                </div>
+
+                                <!-- Action 2: แผนที่โรงพยาบาล -->
+                                <div class="quick-action-item" onclick="openHospitalMapModal()">
+                                    <div class="quick-icon-wrap blue-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                                        </svg>
+                                    </div>
+                                    <div class="quick-content-wrap">
+                                        <strong class="quick-title">แผนที่โรงพยาบาล</strong>
+                                        <span class="quick-desc">นำทางในอาคาร & แผนผัง</span>
+                                    </div>
+                                    <div class="quick-arrow">›</div>
+                                </div>
+
+                                <!-- Action 3: ประวัติการรักษา -->
+                                <div class="quick-action-item" onclick="switchMobileNav('view-history')">
+                                    <div class="quick-icon-wrap purple-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                            <polyline points="14 2 14 8 20 8"/>
+                                            <line x1="16" y1="13" x2="8" y2="13"/>
+                                            <line x1="16" y1="17" x2="8" y2="17"/>
+                                            <polyline points="10 9 9 9 8 9"/>
+                                        </svg>
+                                    </div>
+                                    <div class="quick-content-wrap">
+                                        <strong class="quick-title">ประวัติการรักษา</strong>
+                                        <span class="quick-desc">สรุปผลตรวจ & ใบสั่งยา</span>
+                                    </div>
+                                    <div class="quick-arrow">›</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4: ศูนย์ช่วยเหลือและสอบถาม -->
+                        <div class="home-support-pill-bar">
+                            <div class="support-left-bubble">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="23"/>
+                                    <line x1="8" y1="23" x2="16" y2="23"/>
+                                </svg>
+                            </div>
+                            <div class="support-text-wrap">
+                                <strong class="support-heading">ศูนย์ช่วยเหลือและสอบถาม</strong>
+                                <span class="support-tel">โทร 02-555-8900 หรือ ติดต่อเคาน์เตอร์พยาบาล</span>
+                            </div>
+                            <a href="tel:025558900" class="support-call-btn" title="โทรออก">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- TAB 1: ติดตามคิวของฉัน (Live Queue Tracker) -->
+                <section class="mobile-tab-view" id="view-my-queue">
+                    <!-- Digital e-Ticket (Virtual Queue Card matching Mood Board) -->
+                    <div class="eticket-card" id="virtual-ticket">
+                        <!-- Mood Board Ticket Header -->
+                        <div class="mb-ticket-header">
+                            <div class="mb-ticket-tag-group">
+                                <span class="mb-ticket-badge">ตั๋วส่วน</span>
+                                <div class="mb-ticket-title-wrap">
+                                    <span class="mb-ticket-title">ตั๋ว 02</span>
+                                    <span class="mb-ticket-sub" id="ticket-status-text">กรุณารอเรียกตรวจ</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-ticket-info-circle" onclick="openKioskGuideModal()" title="ข้อมูลคิว">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Mood Board CI Pills -->
+                        <div class="mb-ticket-pills-row">
+                            <div class="mb-ci-pill pill-green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                <span>การนัดหมายตรงเวลา</span>
+                            </div>
+                            <div class="mb-ci-pill pill-orange">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <span>อันดับคิว: รอตรวจ</span>
+                            </div>
+                        </div>
+
+                        <!-- 1. Top Status Banner Pill -->
+                        <div class="eticket-status-banner" id="ticket-live-status-pill">
+                            <span>กำลังรอเรียกเข้าห้องตรวจ</span>
+                        </div>
+
+                        <!-- 2. Main Queue & Patient Details -->
+                        <div class="eticket-info-section">
+                            <div class="eticket-queue-label">หมายเลขคิวของคุณ</div>
+                            <div class="eticket-queue-number" id="ticket-queue-num">M-201</div>
+                            <div class="eticket-patient-name" id="ticket-patient-name">คุณสมศักดิ์ รักสงบ</div>
+                            <div class="eticket-patient-hn" id="ticket-patient-hn">HN - 048123</div>
+                        </div>
+
+                        <!-- 3. Perforation Divider with Half-Circle Cutouts (Mood Board Dashed Divider) -->
+                        <div class="eticket-perforation-divider">
+                            <div class="eticket-notch notch-left"></div>
+                            <div class="eticket-dash-line"></div>
+                            <div class="eticket-notch notch-right"></div>
+                        </div>
+
+                        <!-- 4. Three Metric Summary Boxes -->
+                        <div class="eticket-stats-grid">
+                            <div class="eticket-stat-box">
+                                <span class="eticket-stat-title">คิวก่อนหน้า</span>
+                                <strong class="eticket-stat-val val-ahead" id="ticket-queues-ahead">0</strong>
+                                <span class="eticket-stat-sub">คิวรอตรวจ</span>
+                            </div>
+                            <div class="eticket-stat-box">
+                                <span class="eticket-stat-title">เวลารอโดยประมาณ</span>
+                                <strong class="eticket-stat-val val-time" id="ticket-est-wait">~ 12</strong>
+                                <span class="eticket-stat-sub">นาที</span>
+                            </div>
+                            <div class="eticket-stat-box">
+                                <span class="eticket-stat-title">ห้องตรวจเป้าหมาย</span>
+                                <strong class="eticket-stat-val val-room" id="ticket-target-room">ห้องตรวจ 1-4</strong>
+                                <span class="eticket-stat-sub" id="ticket-doctor-name">อายุรกรรม</span>
+                            </div>
+                        </div>
+
+                        <!-- 5. Service Stepper (ลำดับขั้นตอนการรับบริการ:) -->
+                        <div class="eticket-stepper-section">
+                            <div class="eticket-stepper-title">ลำดับขั้นตอนการรับบริการ:</div>
+                            <div class="eticket-stepper-timeline" id="stepper-timeline">
+                                <div class="eticket-step-item active" id="step-1">
+                                    <div class="eticket-step-circle">1</div>
+                                    <span class="eticket-step-label">1. คัดกรอง</span>
+                                </div>
+                                <div class="eticket-step-line" id="line-1"></div>
+                                <div class="eticket-step-item" id="step-2">
+                                    <div class="eticket-step-circle">2</div>
+                                    <span class="eticket-step-label">2. ตรวจแล็บ</span>
+                                </div>
+                                <div class="eticket-step-line" id="line-2"></div>
+                                <div class="eticket-step-item" id="step-3">
+                                    <div class="eticket-step-circle">3</div>
+                                    <span class="eticket-step-label">3. รอหน้าห้อง</span>
+                                </div>
+                                <div class="eticket-step-line" id="line-3"></div>
+                                <div class="eticket-step-item" id="step-4">
+                                    <div class="eticket-step-circle">4</div>
+                                    <span class="eticket-step-label">4. พบแพทย์</span>
+                                </div>
+                                <div class="eticket-step-line" id="line-4"></div>
+                                <div class="eticket-step-item" id="step-5">
+                                    <div class="eticket-step-circle">5</div>
+                                    <span class="eticket-step-label">5. รับยา</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mood Board Secondary Orange CTA: สแกนคิว -->
+                    <div class="mb-scan-action-wrap">
+                        <button type="button" class="btn-mb-scan-queue" onclick="openKioskGuideModal()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20">
+                                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                                <rect x="7" y="7" width="10" height="10"></rect>
+                            </svg>
+                            <span>สแกนคิว</span>
+                        </button>
+                    </div>
+
+                        <!-- บริการอำนวยความสะดวก Section (2 items exactly matching screenshot) -->
+                        <div class="appt-services-section myqueue-services-section">
+                            <h4 class="appt-services-title">บริการอำนวยความสะดวก</h4>
+                            <div class="appt-services-list">
+                                <!-- Item 1: แผนที่ไปโรงพยาบาล & อาคารตรวจ -->
+                                <div class="appt-service-card" onclick="openHospitalMapModal()">
+                                    <div class="service-card-left">
+                                        <div class="service-icon-box green-tint">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20">
+                                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                                <line x1="8" y1="2" x2="8" y2="18"></line>
+                                                <line x1="16" y1="6" x2="16" y2="22"></line>
+                                            </svg>
+                                        </div>
+                                        <div class="service-card-info">
+                                            <strong class="service-title">แผนที่ไปโรงพยาบาล & อาคารตรวจ</strong>
+                                            <span class="service-desc">แตะเพื่อดูผังอาคารของโรงพยาบาล</span>
+                                        </div>
+                                    </div>
+                                    <div class="service-chevron">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Item 2: ต้องการสอบถามเพิ่มเติม? -->
+                                <a href="tel:025558900" class="appt-service-card" style="text-decoration: none;">
+                                    <div class="service-card-left">
+                                        <div class="service-icon-box teal-tint">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="service-card-info">
+                                            <strong class="service-title">ต้องการสอบถามเพิ่มเติม?</strong>
+                                            <span class="service-desc">โทร <strong>02-555-8900</strong> ต่อ 204 (เคาน์เตอร์พยาบาล)</span>
+                                        </div>
+                                    </div>
+                                    <div class="service-chevron">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                </section>
+
+                <!-- TAB 2: จองคิวใหม่ / นัดหมายการตรวจ (New Booking matching user UI) -->
+                <section class="mobile-tab-view" id="view-booking">
+                    <div class="booking-form-page">
+                        <!-- Active Appointment Limitation Banner (Shown when active appointment exists) -->
+                        <div id="booking-active-lock-banner" class="booking-active-lock-banner" style="display: none;">
+                            <div class="lock-banner-header">
+                                <span class="lock-banner-icon">⚠️</span>
+                                <div>
+                                    <strong class="lock-banner-title">คุณมีรายการนัดหมายที่ยังไม่เสร็จสิ้น</strong>
+                                    <p class="lock-banner-desc">ระบบอนุญาตให้จองนัดหมายได้ <strong>1 ครั้งต่อผู้ป่วย</strong> (หากจบการนัดหมายแล้ว จะสามารถจองนัดหมายใหม่ได้ทันที)</p>
+                                </div>
+                            </div>
+                            <div class="lock-banner-actions">
+                                <button type="button" class="btn-lock-view-ticket" onclick="switchMobileNav('view-appointments')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10"></rect></svg>
+                                    <span>ไปที่ใบนัดหมาย (ดู QR Code)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <form id="form-mobile-booking-new" onsubmit="submitNewBookingForm(event)">
+                            
+                            <!-- 1. เลือกแผนกที่ต้องการ -->
+                            <div class="booking-step-block">
+                                <div class="step-label-row">
+                                    <span class="step-num-circle">1</span>
+                                    <label class="step-title-text" for="new-book-dept">เลือกแผนกที่ต้องการ</label>
+                                </div>
+                                <div class="step-input-wrapper">
+                                    <select id="new-book-dept" class="step-select-field" required>
+                                        <option value="" disabled selected>เลือกแผนกที่ต้องการ</option>
+                                        <option value="อายุรกรรม">อายุรกรรม</option>
+                                        <option value="ทันตกรรม">ทันตกรรม</option>
+                                        <option value="ศัลยกรรม">ศัลยกรรม</option>
+                                        <option value="กุมารเวชกรรม">กุมารเวชกรรม</option>
+                                        <option value="จักษุวิทยา">จักษุวิทยา</option>
+                                        <option value="กระดูกและข้อ">กระดูกและข้อ</option>
+                                    </select>
+                                    <div class="input-right-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                                            <polyline points="6 9 12 15 18 9"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. เลือกวันตรวจ -->
+                            <div class="booking-step-block">
+                                <div class="step-label-row">
+                                    <span class="step-num-circle">2</span>
+                                    <label class="step-title-text" for="new-book-date">เลือกวันตรวจ</label>
+                                </div>
+                                <div class="step-input-wrapper" onclick="openNativeDatePicker()">
+                                    <input type="text" id="new-book-date-display" class="step-date-display-field" placeholder="เลือกวันที่ต้องการตรวจ" readonly>
+                                    <input type="date" id="new-book-date" class="hidden-native-date" onchange="onDateSelected(this)">
+                                    <div class="input-right-icon calendar-btn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. เลือกเวลาตรวจ -->
+                            <div class="booking-step-block">
+                                <div class="step-label-row">
+                                    <span class="step-num-circle">3</span>
+                                    <span class="step-title-text">เลือกเวลาตรวจ</span>
+                                </div>
+                                <div class="booking-time-grid">
+                                    <button type="button" class="time-chip active" data-time="08:30 - 09:30" onclick="selectTimeChip(this)">08:30 - 09:30</button>
+                                    <button type="button" class="time-chip" data-time="09:30 - 10:30" onclick="selectTimeChip(this)">09:30 - 10:30</button>
+                                    <button type="button" class="time-chip" data-time="10:30 - 11:30" onclick="selectTimeChip(this)">10:30 - 11:30</button>
+                                    <button type="button" class="time-chip" data-time="11:30 - 12:30" onclick="selectTimeChip(this)">11:30 - 12:30</button>
+                                    <button type="button" class="time-chip" data-time="13:30 - 14:30" onclick="selectTimeChip(this)">13:30 - 14:30</button>
+                                    <button type="button" class="time-chip" data-time="14:30 - 15:30" onclick="selectTimeChip(this)">14:30 - 15:30</button>
+                                    <button type="button" class="time-chip" data-time="15:30 - 16:30" onclick="selectTimeChip(this)">15:30 - 16:30</button>
+                                </div>
+                                <input type="hidden" id="selected-booking-time" value="08:30 - 09:30">
+                            </div>
+
+                            <!-- หมายเหตุ -->
+                            <div class="booking-step-block">
+                                <div class="step-label-row no-badge">
+                                    <label class="step-title-text" for="new-book-notes">หมายเหตุ</label>
+                                </div>
+                                <div class="step-textarea-wrapper">
+                                    <textarea id="new-book-notes" class="step-textarea-field" rows="3" placeholder="เพิ่มคำอธิบาย"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- ปุ่มยืนยันการนัดหมาย -->
+                            <div class="booking-submit-wrapper">
+                                <button type="submit" class="btn-submit-appointment" id="btn-submit-appointment">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                        <line x1="12" y1="13" x2="12" y2="17"/>
+                                        <line x1="10" y1="15" x2="14" y2="15"/>
+                                    </svg>
+                                    <span>ยืนยันการนัดหมาย</span>
+                                </button>
+                                <p class="booking-cancel-policy-note">ไม่มีค่าธรรมเนียมการจองล่วงหน้า ยกเลิกหรือเปลี่ยนเวลาก่อนนัดได้ 2 ชม.</p>
+                            </div>
+
+                        </form>
+                    </div>
+                </section>
+
+                <!-- TAB 3: นัดหมาย (Appointments Ticket & Management matching user UI) -->
+                <section class="mobile-tab-view" id="view-appointments">
+                    <!-- Dynamic Appointment View Content Container (Rendered by mobile.js) -->
+                    <div id="mobile-appointments-view-content" class="mobile-appointments-view-content">
+                        <!-- Populated dynamically: Shows Ticket UI when appointment is active, or Booking/Rebooking UI when appointment is finished -->
+                    </div>
+                </section>
+
+                <!-- TAB 4: ประวัติการรักษา (Appointment History) -->
+                <section class="mobile-tab-view" id="view-history">
+                    <div class="history-content-page">
+                        <!-- Screen Heading (Clean Header without top bar) -->
+                        <div class="history-page-header">
+                            <h2 class="history-page-title">ประวัติการรักษา</h2>
+                            <p class="history-page-sub">ประวัติการนัดหมายและการตรวจย้อนหลัง</p>
+                        </div>
+                        <!-- Search Box -->
+                        <div class="history-search-box">
+                            <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="history-search-input" class="history-search-input" placeholder="ค้นหาชื่อแพทย์ แผนก หรือวันที่นัด..." oninput="handleHistorySearch(this.value)">
+                        </div>
+
+                        <!-- Filter Chips -->
+                        <div class="history-filter-chips">
+                            <button type="button" class="filter-chip active" data-filter="all" onclick="filterHistoryItems('all', this)">ทั้งหมด</button>
+                            <button type="button" class="filter-chip" data-filter="month" onclick="filterHistoryItems('month', this)">เดือนนี้</button>
+                            <button type="button" class="filter-chip" data-filter="week" onclick="filterHistoryItems('week', this)">สัปดาห์ที่แล้ว</button>
+                        </div>
+
+                        <!-- History Cards List -->
+                        <div class="history-cards-list" id="history-cards-container">
+
+                            <!-- Card 1 -->
+                            <div class="history-record-card" data-category="month">
+                                <div class="record-card-header">
+                                    <div class="record-date-wrap">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" class="record-cal-icon">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <strong class="record-date-text">จันทร์, 27 ต.ค. 2569</strong>
+                                    </div>
+                                    <span class="record-latest-tag">
+                                        <span class="tag-green-dot"></span>
+                                        <span>การนัดล่าสุด</span>
+                                    </span>
+                                </div>
+
+                                <div class="record-time-queue-bar">
+                                    <div class="time-part">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>10:30 - 11:00 น.</span>
+                                    </div>
+                                    <div class="queue-part">คิวที่ #A-024</div>
+                                </div>
+
+                                <div class="record-doctor-dept">
+                                    <div class="record-doc-name">ผู้ตรวจ : นพ. ธนกร กิตติศักดิ์</div>
+                                    <div class="record-dept-name">แผนก : คลินิกอายุรกรรม 02</div>
+                                </div>
+
+                                <button type="button" class="btn-record-details" onclick="openApptDetailModal()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                    <span>ดูรายละเอียด</span>
+                                </button>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="history-record-card" data-category="month">
+                                <div class="record-card-header">
+                                    <div class="record-date-wrap">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" class="record-cal-icon">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <strong class="record-date-text">ศุกร์, 24 ต.ค. 2567</strong>
+                                    </div>
+                                </div>
+
+                                <div class="record-time-queue-bar">
+                                    <div class="time-part">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>14:30 - 15:00 น.</span>
+                                    </div>
+                                    <div class="queue-part">คิวที่ #A-024</div>
+                                </div>
+
+                                <div class="record-doctor-dept">
+                                    <div class="record-doc-name">ผู้ตรวจ : นพ. ธนกร กิตติศักดิ์</div>
+                                    <div class="record-dept-name">แผนก : คลินิกอายุรกรรม 02</div>
+                                </div>
+
+                                <button type="button" class="btn-record-details" onclick="openApptDetailModal()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                    <span>ดูรายละเอียด</span>
+                                </button>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="history-record-card" data-category="week">
+                                <div class="record-card-header">
+                                    <div class="record-date-wrap">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" class="record-cal-icon">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <strong class="record-date-text">ศุกร์, 24 ต.ค. 2567</strong>
+                                    </div>
+                                </div>
+
+                                <div class="record-time-queue-bar">
+                                    <div class="time-part">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <span>10:30 - 11:00 น.</span>
+                                    </div>
+                                    <div class="queue-part">คิวที่ #A-024</div>
+                                </div>
+
+                                <div class="record-doctor-dept">
+                                    <div class="record-doc-name">ผู้ตรวจ : นพ. ธนกร กิตติศักดิ์</div>
+                                    <div class="record-dept-name">แผนก : คลินิกอายุรกรรม 02</div>
+                                </div>
+
+                                <button type="button" class="btn-record-details" onclick="openApptDetailModal()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                        <line x1="16" y1="2" x2="16" y2="6"/>
+                                        <line x1="8" y1="2" x2="8" y2="6"/>
+                                        <line x1="3" y1="10" x2="21" y2="10"/>
+                                    </svg>
+                                    <span>ดูรายละเอียด</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Bottom Mobile Navigation Bar -->
+            <nav class="mobile-bottom-nav">
+                <button type="button" class="nav-tab active" data-tab="view-home" onclick="switchMobileNav('view-home')">
+                    <div class="nav-tab-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <span class="nav-tab-label">หน้าหลัก</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="view-my-queue" onclick="switchMobileNav('view-my-queue')">
+                    <div class="nav-tab-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <span class="nav-tab-label">คิวของฉัน</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="view-booking" onclick="switchMobileNav('view-booking')">
+                    <div class="nav-tab-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    </div>
+                    <span class="nav-tab-label">จองคิวใหม่</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="view-appointments" onclick="switchMobileNav('view-appointments')">
+                    <div class="nav-tab-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <span class="nav-tab-label">นัดหมาย</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="view-history" onclick="switchMobileNav('view-history')">
+                    <div class="nav-tab-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                    </div>
+                    <span class="nav-tab-label">ประวัติการรักษา</span>
+                </button>
+            </nav>
+
+            <!-- Smartphone Bottom Gesture Bar -->
+            <div class="phone-home-indicator"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Toast Notification -->
+    <div class="mobile-toast" id="mobile-toast"></div>
+
+    <!-- ==================== MODALS FOR PATIENT HOME VIEW ==================== -->
+    <!-- Modal 1: ขั้นตอนการสแกน QR Code ที่ตู้ Kios -->
+    <div class="mobile-modal-overlay" id="modal-kiosk-guide" onclick="closeKioskGuideModal(event)">
+        <div class="mobile-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-drag-handle"></div>
+            <div class="modal-sheet-header">
+                <div class="modal-icon-badge teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="modal-sheet-title">ขั้นตอนการสแกน QR Code ที่ตู้ Kios</h3>
+                    <p class="modal-sheet-sub">คู่มือยืนยันตัวตนอัตโนมัติด้วยตนเอง</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeKioskGuideModal()">&times;</button>
+            </div>
+            <div class="modal-sheet-body">
+                <div class="guide-steps-list">
+                    <div class="guide-step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <strong>ไปที่ตู้บริการ Kios อัตโนมัติ</strong>
+                            <p>ตั้งอยู่บริเวณชั้น 1 หน้าแผนกเวชระเบียนและจุดต้อนรับผู้ป่วย</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <strong>เลือกเมนู "มีนัดหมายแล้ว"</strong>
+                            <p>กดปุ่มบนหน้าจอสัมผัสของตู้คีออสก์</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <strong>เลือก "สแกน QR Code"</strong>
+                            <p>หน้าจอตู้จะเปิดระบบกล้องพร้อมสแกนทันที</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <strong>นำหน้าจอนี้เข้าหากล้องของตู้</strong>
+                            <p>ถือสมาร์ทโฟนให้ QR Code ตรงกับกรอบกล้องของตู้ Kiosk ในระยะ 10-15 ซม.</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <div class="step-num">5</div>
+                        <div class="step-text">
+                            <strong>รับบัตรคิวและเอกสารนำทาง</strong>
+                            <p>เครื่องจะพิมพ์บัตรคิวตรวจพร้อมระบุห้องตรวจและเวลารอโดยอัตโนมัติ</p>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-modal-primary" onclick="closeKioskGuideModal()">เข้าใจแล้ว ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: รายละเอียดการนัดหมาย APT-9921 -->
+    <div class="mobile-modal-overlay" id="modal-appt-detail" onclick="closeApptDetailModal(event)">
+        <div class="mobile-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-drag-handle"></div>
+            <div class="modal-sheet-header">
+                <div class="modal-icon-badge blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="modal-sheet-title">รายละเอียดใบนัดหมาย</h3>
+                    <p class="modal-sheet-sub">รหัสการนัด: APT-9921 (ยืนยันแล้ว)</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeApptDetailModal()">&times;</button>
+            </div>
+            <div class="modal-sheet-body">
+                <div class="appt-detail-summary-card">
+                    <div class="detail-row">
+                        <span class="detail-label">ชื่อผู้ป่วย:</span>
+                        <strong class="detail-val">คุณสมศักดิ์ รักสงบ</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">เลขประจำตัวผู้ป่วย (HN):</span>
+                        <strong class="detail-val">67-048123</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">แผนก / คลินิก:</span>
+                        <strong class="detail-val" style="color:var(--primary-700);">คลินิกอายุรกรรม อาคาร 7 ชั้น 2</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">แพทย์ผู้ตรวจ:</span>
+                        <strong class="detail-val">นพ.ธนากร เกียรติวิทยา (ว.45102)</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">วัน-เวลานัดหมาย:</span>
+                        <strong class="detail-val" style="color:#0284C7;">09 สิงหาคม 2569 เวลา 14:30 - 15:30 น.</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">สถานที่ตรวจ:</span>
+                        <strong class="detail-val">อาคารเฉลิมพระเกียรติ ชั้น 2 ห้องตรวจ 02</strong>
+                    </div>
+                </div>
+
+                <div class="appt-notice-box">
+                    <div class="notice-title">📋 คำแนะนำก่อนเข้ารับการตรวจ:</div>
+                    <ul class="notice-list">
+                        <li>กรุณางดน้ำและอาหารหลัง 24:00 น. ก่อนวันตรวจ (กรณีเจาะเลือดตรวจน้ำตาล/ไขมัน)</li>
+                        <li>นำยาประจำตัวเดิมและสมุดบันทึกความดันมาด้วยทุกครั้ง</li>
+                        <li>กรุณามาถึงก่อนเวลานัดหมาย 30 นาที เพื่อยืนยันตัวตนที่ตู้ Kios</li>
+                    </ul>
+                </div>
+
+                <button type="button" class="btn-modal-primary" onclick="closeApptDetailModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: แผนที่โรงพยาบาล & การนำทาง -->
+    <div class="mobile-modal-overlay" id="modal-hospital-map" onclick="closeHospitalMapModal(event)">
+        <div class="mobile-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-drag-handle"></div>
+            <div class="modal-sheet-header">
+                <div class="modal-icon-badge blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="modal-sheet-title">แผนที่และเส้นทางในโรงพยาบาล</h3>
+                    <p class="modal-sheet-sub">อาคาร 7 และ อาคารเฉลิมพระเกียรติ</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeHospitalMapModal()">&times;</button>
+            </div>
+            <div class="modal-sheet-body">
+                <div class="hospital-map-graphic">
+                    <div class="map-building-card active-bldg">
+                        <div class="bldg-badge">อาคารปัจจุบันที่คุณมีนัด</div>
+                        <h4>อาคารเฉลิมพระเกียรติ (อาคาร 7)</h4>
+                        <div class="floor-directory">
+                            <div class="floor-row active-floor">
+                                <span class="floor-badge">ชั้น 2</span>
+                                <div>
+                                    <strong>คลินิกอายุรกรรม 02 (จุดนัดหมาย)</strong>
+                                    <span class="floor-note">ออกจากลิฟต์เลี้ยวขวา เดินตรงไป 20 เมตร</span>
+                                </div>
+                            </div>
+                            <div class="floor-row">
+                                <span class="floor-badge">ชั้น 1</span>
+                                <div>
+                                    <strong>ตู้ Kios อัตโนมัติ & เวชระเบียน</strong>
+                                    <span class="floor-note">จุดยืนยันตัวตนและรับบัตรคิว</span>
+                                </div>
+                            </div>
+                            <div class="floor-row">
+                                <span class="floor-badge">ชั้น 3</span>
+                                <div>
+                                    <strong>ห้องปฏิบัติการ & เอ็กซเรย์ (Lab & X-Ray)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-modal-primary" onclick="closeHospitalMapModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: ประวัติการรักษา & สรุปผลตรวจ -->
+    <div class="mobile-modal-overlay" id="modal-medical-records" onclick="closeMedicalRecordsModal(event)">
+        <div class="mobile-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-drag-handle"></div>
+            <div class="modal-sheet-header">
+                <div class="modal-icon-badge purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="modal-sheet-title">ประวัติการรักษา & ยาประจำตัว</h3>
+                    <p class="modal-sheet-sub">ข้อมูลสุขภาพส่วนบุคคล (EHR)</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeMedicalRecordsModal()">&times;</button>
+            </div>
+            <div class="modal-sheet-body">
+                <div class="records-card">
+                    <div class="records-header">
+                        <span class="records-date">ตรวจล่าสุด: 15 พฤษภาคม 2569</span>
+                        <span class="records-status-pill">เสร็จสิ้น</span>
+                    </div>
+                    <div class="records-dept">คลินิกอายุรกรรม • นพ.ธนากร เกียรติวิทยา</div>
+                    <div class="records-diagnosis">การวินิจฉัย: ความดันโลหิตสูงระดับที่ 1 (Essential Hypertension)</div>
+                    <div class="records-prescriptions">
+                        <div class="rx-label">รายการยาประจำตัว:</div>
+                        <ul class="rx-list">
+                            <li>Amlodipine 5 mg (1 เม็ด หลังอาหารเช้า)</li>
+                            <li>Losartan Potassium 50 mg (1 เม็ด หลังอาหารเช้า)</li>
+                        </ul>
+                    </div>
+                </div>
+                <button type="button" class="btn-modal-primary" onclick="closeMedicalRecordsModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: ขยาย QR Code ใบนัดหมาย (Zoomed QR Code View) -->
+    <div class="mobile-modal-overlay" id="modal-qr-zoom" onclick="closeQrZoomModal(event)">
+        <div class="mobile-modal-sheet qr-zoom-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-drag-handle"></div>
+            <div class="modal-sheet-header">
+                <div class="modal-icon-badge teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22">
+                        <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                        <rect x="7" y="7" width="10" height="10"></rect>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="modal-sheet-title">QR Code ใบนัดหมายแพทย์</h3>
+                    <p class="modal-sheet-sub" id="qr-zoom-subtitle">คิวล่วงหน้า: E1532 • คุณสมศักดิ์ รักสงบ</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeQrZoomModal()">&times;</button>
+            </div>
+            <div class="modal-sheet-body qr-zoom-body">
+                <div class="qr-zoom-card">
+                    <div class="qr-zoom-prequeue-pill">
+                        <span>รหัสคิวล่วงหน้า:</span>
+                        <strong id="qr-zoom-code-display">E1532</strong>
+                    </div>
+
+                    <div class="qr-zoom-svg-container" id="qr-zoom-svg-container">
+                        <!-- Populated with crisp SVG QR Code -->
+                    </div>
+
+                    <div class="qr-zoom-details">
+                        <div class="zoom-detail-item" id="qr-zoom-date-time">
+                            📅 วันจันทร์ที่ 27 ต.ค. 2567 • 10:30 - 11:30 น.
+                        </div>
+                        <div class="zoom-detail-item" id="qr-zoom-dept-room">
+                            📍 อาคารเฉลิมพระเกียรติ ชั้น 2 | คลินิกอายุรกรรม 02 | ห้องตรวจ 204
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-zoom-hint-box">
+                    <div class="hint-icon">💡</div>
+                    <div class="hint-text">
+                        <strong>คำแนะนำ:</strong> ปรับหน้าจอให้สว่าง แล้วจ่อ QR Code ไปที่เครื่องสแกนของตู้ Kiosk เพื่อพิมพ์บัตรคิวตรวจ
+                    </div>
+                </div>
+
+                <div class="qr-zoom-actions">
+                    <button type="button" class="btn-zoom-scan-sim" onclick="simulateScanAtKiosk()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>จำลองการสแกนเช็คอินที่ Kiosk</span>
+                    </button>
+                    <button type="button" class="btn-modal-close-subtle" onclick="closeQrZoomModal()">
+                        <span>ปิดหน้าต่าง</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: เลื่อนนัดหมายการตรวจ (Reschedule Appointment Modal) -->
+    <div class="mobile-modal-overlay" id="modal-reschedule" onclick="closeRescheduleModal(event)">
+        <div class="mobile-modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-drag-handle"></div>
+            <div class="modal-sheet-header">
+                <div class="modal-icon-badge teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="modal-sheet-title">เลื่อนนัดหมายการตรวจ</h3>
+                    <p class="modal-sheet-sub" id="reschedule-modal-sub">รหัสคิวล่วงหน้า: E1532</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeRescheduleModal()">&times;</button>
+            </div>
+            <div class="modal-sheet-body">
+                <div class="reschedule-current-box">
+                    <span class="reschedule-label">วัน-เวลานัดหมายเดิม:</span>
+                    <strong class="reschedule-val" id="reschedule-current-datetime">วันจันทร์ที่ 27 ต.ค. 2567 (10:30 - 11:30 น.)</strong>
+                </div>
+
+                <!-- 1. เลือกวันตรวจใหม่ -->
+                <div class="booking-step-block" style="margin-top: 14px;">
+                    <div class="step-label-row">
+                        <span class="step-num-circle">1</span>
+                        <label class="step-title-text" for="reschedule-date-display">เลือกวันตรวจใหม่</label>
+                    </div>
+                    <div class="step-input-wrapper" onclick="openRescheduleDatePicker()">
+                        <input type="text" id="reschedule-date-display" class="step-date-display-field" placeholder="เลือกวันที่ต้องการตรวจใหม่" readonly>
+                        <input type="date" id="reschedule-date-native" class="hidden-native-date" onchange="onRescheduleDateSelected(this)">
+                        <div class="input-right-icon calendar-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. เลือกช่วงเวลาใหม่ -->
+                <div class="booking-step-block">
+                    <div class="step-label-row">
+                        <span class="step-num-circle">2</span>
+                        <span class="step-title-text">เลือกเวลาตรวจใหม่</span>
+                    </div>
+                    <div class="booking-time-grid" id="reschedule-time-grid">
+                        <button type="button" class="time-chip" data-time="08:30 - 09:30" onclick="selectRescheduleTime(this)">08:30 - 09:30</button>
+                        <button type="button" class="time-chip" data-time="09:30 - 10:30" onclick="selectRescheduleTime(this)">09:30 - 10:30</button>
+                        <button type="button" class="time-chip active" data-time="10:30 - 11:30" onclick="selectRescheduleTime(this)">10:30 - 11:30</button>
+                        <button type="button" class="time-chip" data-time="11:30 - 12:30" onclick="selectRescheduleTime(this)">11:30 - 12:30</button>
+                        <button type="button" class="time-chip" data-time="13:30 - 14:30" onclick="selectRescheduleTime(this)">13:30 - 14:30</button>
+                        <button type="button" class="time-chip" data-time="14:30 - 15:30" onclick="selectRescheduleTime(this)">14:30 - 15:30</button>
+                    </div>
+                    <input type="hidden" id="selected-reschedule-time" value="10:30 - 11:30">
+                </div>
+
+                <div class="reschedule-modal-actions" style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+                    <button type="button" class="btn-submit-appointment" onclick="confirmRescheduleAppointment()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>ยืนยันการเลื่อนนัดหมาย</span>
+                    </button>
+                    <button type="button" class="btn-modal-close-subtle" onclick="closeRescheduleModal()">
+                        <span>ยกเลิก</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Switcher (Floating Button at bottom-right) -->
+    <script src="mode-switcher.js?v=20261018"></script>
+    <script src="mobile.js?v=20261018"></script>
 </body>
 </html>

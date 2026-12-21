@@ -6,6 +6,9 @@
 const state = {
     currentPage: 'dashboard',
     currentFilter: 'all',          // 'all' | 'appointment' | 'walkin'
+    waitingFilter: 'all',          // 'all' | 'appointment' | 'walkin'
+    labFilter: 'all',              // 'all' | 'waiting_result' | 'vitalsign'
+    roomFilter: 'all',             // 'all' | 'vacant' | 'occupied'
     currentDepartment: 'all',      // 'all' | 'อายุรกรรม' | 'ทันตกรรม' | 'ศัลยกรรม' | 'กุมารเวชกรรม' | 'จักษุวิทยา' | 'กระดูกและข้อ'
     searchQuery: '',
     selectedRoomIndex: null,
@@ -22,22 +25,40 @@ const state = {
         { id: 3, name: 'ห้องตรวจที่ 3', department: 'อายุรกรรม', patient: null },
         { id: 4, name: 'ห้องตรวจที่ 4', department: 'อายุรกรรม', patient: null },
         { id: 5, name: 'ห้องตรวจที่ 5', department: 'ศัลยกรรม', patient: null },
-        { id: 6, name: 'ห้องตรวจที่ 6', department: 'กุมารเวชกรรม', patient: null },
     ],
 };
 
-// ============ DEPARTMENT HELPERS ============
+// ============ DEPARTMENT SVG ICONS & HELPERS ============
+function getDeptIconSvg(dept) {
+    switch (dept) {
+        case 'ทันตกรรม':
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M7 3C4.5 3 3 5 3 7.5C3 10.5 4.5 12 5.5 14L7.5 21C8 22 9.5 22 10 21L12 16L14 21C14.5 22 16 22 16.5 21L18.5 14C19.5 12 21 10.5 21 7.5C21 5 19.5 3 17 3C14.5 3 13.5 4.5 12 4.5C10.5 4.5 9.5 3 7 3Z"/></svg>`;
+        case 'อายุรกรรม':
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M4.5 3v5a4.5 4.5 0 0 0 9 0V3"/><path d="M9 12.5v4a3 3 0 0 0 6 0v-2"/><circle cx="18" cy="14" r="2.5"/><path d="M3 3h3M12 3h3"/></svg>`;
+        case 'ศัลยกรรม':
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>`;
+        case 'กุมารเวชกรรม':
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/><path d="M12 3a2.5 2.5 0 0 1 2 2.5"/></svg>`;
+        case 'จักษุวิทยา':
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`;
+        case 'กระดูกและข้อ':
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M18 10a3 3 0 0 0-3-3l-6 6a3 3 0 1 0 4.24 4.24l6-6A3 3 0 0 0 18 10z"/><circle cx="19" cy="5" r="2.5"/><circle cx="15" cy="2" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="9" cy="22" r="2.5"/></svg>`;
+        default:
+            return `<svg class="dept-svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M12 7v6M9 10h6"/></svg>`;
+    }
+}
+
 function getDeptBadge(dept) {
     const map = {
-        'ทันตกรรม': { icon: '🦷', cls: 'dept-dental' },
-        'อายุรกรรม': { icon: '🩺', cls: 'dept-med' },
-        'ศัลยกรรม': { icon: '✂️', cls: 'dept-surg' },
-        'กุมารเวชกรรม': { icon: '👶', cls: 'dept-pedia' },
-        'จักษุวิทยา': { icon: '👁️', cls: 'dept-eye' },
-        'กระดูกและข้อ': { icon: '🦴', cls: 'dept-ortho' },
+        'ทันตกรรม': { cls: 'dept-dental' },
+        'อายุรกรรม': { cls: 'dept-med' },
+        'ศัลยกรรม': { cls: 'dept-surg' },
+        'กุมารเวชกรรม': { cls: 'dept-pedia' },
+        'จักษุวิทยา': { cls: 'dept-eye' },
+        'กระดูกและข้อ': { cls: 'dept-ortho' },
     };
-    const d = map[dept] || { icon: '🏥', cls: 'dept-med' };
-    return `<span class="card-dept-badge ${d.cls}">${d.icon} ${dept}</span>`;
+    const d = map[dept] || { cls: 'dept-dental' };
+    return `<span class="card-dept-badge ${d.cls}">${getDeptIconSvg(dept)} <span>${dept || 'ทันตกรรม'}</span></span>`;
 }
 
 // ============ QUEUE SOUND NOTIFICATION SYSTEM ============
@@ -318,102 +339,53 @@ function toggleSound() {
 // ============ INITIAL DATA ============
 function initializeData() {
     const now = new Date();
-    const h = now.getHours();
-    const m = now.getMinutes();
 
     state.waitingQueue = [
         {
             id: 'q1',
-            queueNumber: 'M-041',
+            queueNumber: 'A-102',
             type: 'appointment',
-            appointmentTime: `${String(h).padStart(2,'0')}:${String(m + 10 < 60 ? m + 10 : 10).padStart(2,'0')}`,
-            patientName: 'คุณ อารีย์ พิทักษ์ไทย',
-            hn: 'HN 67-048123',
-            department: 'อายุรกรรม',
-            enteredAt: new Date(now.getTime() - 15 * 60000),
-            isLate: false,
-            lateMessage: '',
-        },
-        {
-            id: 'q2',
-            queueNumber: 'S-099',
-            type: 'appointment',
-            appointmentTime: `${String(h).padStart(2,'0')}:${String(m + 30 < 60 ? m + 30 : 30).padStart(2,'0')}`,
+            appointmentTime: '14:30',
             patientName: 'คุณ สมศักดิ์ ส***',
-            hn: 'HN 67-041901',
+            hn: 'HN 67-0419xx',
             department: 'ทันตกรรม',
-            enteredAt: new Date(now.getTime() - 20 * 60000),
-            isLate: false,
-            lateMessage: '',
-        },
-        {
-            id: 'q3',
-            queueNumber: 'M-042',
-            type: 'walkin',
-            appointmentTime: `${String(h).padStart(2,'0')}:${String(m + 30 < 60 ? m + 30 : 30).padStart(2,'0')}`,
-            patientName: 'คุณ นภัสวรรณ รักษาสิทธิ์',
-            hn: 'HN 67-049876',
-            department: 'อายุรกรรม',
-            enteredAt: new Date(now.getTime() - 5 * 60000),
-            isLate: false,
-            lateMessage: '',
-        },
-        {
-            id: 'q4',
-            queueNumber: 'W-100',
-            type: 'walkin',
-            appointmentTime: `${String(h).padStart(2,'0')}:${String(m + 30 < 60 ? m + 30 : 30).padStart(2,'0')}`,
-            patientName: 'คุณ มนตรีจันทร์ ส***',
-            hn: 'HN 67-041902',
-            department: 'ทันตกรรม',
-            enteredAt: new Date(now.getTime() - 2 * 60000),
-            isLate: false,
-            lateMessage: '',
-        },
-        {
-            id: 'q5',
-            queueNumber: 'SR-012',
-            type: 'appointment',
-            appointmentTime: `${String(h + 1 > 23 ? 0 : h + 1).padStart(2,'0')}:00`,
-            patientName: 'คุณ ธนากร วิเศษโสภา',
-            hn: 'HN 67-052341',
-            department: 'ศัลยกรรม',
             enteredAt: new Date(now.getTime() - 10 * 60000),
             isLate: false,
             lateMessage: '',
         },
         {
-            id: 'q6',
-            queueNumber: 'P-025',
+            id: 'q2',
+            queueNumber: 'W-100',
+            type: 'walkin',
+            appointmentTime: '14:30',
+            patientName: 'คุณ มนตรีจันทร์ ส***',
+            hn: 'HN 67-0419xx',
+            department: 'ทันตกรรม',
+            enteredAt: new Date(now.getTime() - 10 * 60000),
+            isLate: false,
+            lateMessage: '',
+        },
+        {
+            id: 'q3',
+            queueNumber: 'E-100',
             type: 'appointment',
-            appointmentTime: `${String(h + 1 > 23 ? 0 : h + 1).padStart(2,'0')}:15`,
-            patientName: 'ด.ช. ภูผา วงศ์สว่าง',
-            hn: 'HN 67-061122',
-            department: 'กุมารเวชกรรม',
-            enteredAt: new Date(now.getTime() - 8 * 60000),
+            appointmentTime: '15:00',
+            patientName: 'คุณ มนตรีจันทร์ ส***',
+            hn: 'HN 67-0419xx',
+            department: 'ทันตกรรม',
+            enteredAt: new Date(now.getTime() - 0 * 60000),
             isLate: false,
+            isUrgent: true,
             lateMessage: '',
         },
         {
-            id: 'q7',
-            queueNumber: 'E-015',
-            type: 'walkin',
-            appointmentTime: `${String(h + 1 > 23 ? 0 : h + 1).padStart(2,'0')}:30`,
-            patientName: 'คุณ วิชัย มณีฉาย',
-            hn: 'HN 67-074455',
-            department: 'จักษุวิทยา',
-            enteredAt: new Date(now.getTime() - 3 * 60000),
-            isLate: false,
-            lateMessage: '',
-        },
-        {
-            id: 'q8',
-            queueNumber: 'O-009',
-            type: 'walkin',
-            appointmentTime: `${String(h + 1 > 23 ? 0 : h + 1).padStart(2,'0')}:45`,
-            patientName: 'คุณ นพดล แก้วสุวรรณ',
-            hn: 'HN 67-083311',
-            department: 'กระดูกและข้อ',
+            id: 'q4',
+            queueNumber: 'A-102',
+            type: 'appointment',
+            appointmentTime: '15:00',
+            patientName: 'คุณ สมศักดิ์ ส***',
+            hn: 'HN 67-0419xx',
+            department: 'ทันตกรรม',
             enteredAt: new Date(now.getTime() - 1 * 60000),
             isLate: false,
             lateMessage: '',
@@ -423,47 +395,40 @@ function initializeData() {
     state.labQueue = [
         {
             id: 'lab1',
-            queueNumber: 'M-039',
-            patientName: 'คุณ ประสิทธิ์ เจริญพร',
-            hn: 'HN 67-047712',
-            department: 'อายุรกรรม',
-            labType: 'ตรวจเลือด CBC / น้ำตาล',
-            labStatus: 'รอผลแล็บ',
-            sentAt: new Date(now.getTime() - 35 * 60000),
+            queueNumber: 'S-098',
+            patientName: 'คุณ สมศักดิ์ ส***',
+            hn: 'HN 67-0419xx',
+            department: 'ทันตกรรม',
+            labType: 'Vitalsign / Lab',
+            labStatus: 'กำลังตรวจ Vitalsign / Lab',
+            sentAt: new Date(now.getTime() - 25 * 60000),
+            vitalsignChecked: false,
         },
         {
             id: 'lab2',
-            queueNumber: 'S-098',
+            queueNumber: 'S-097',
             patientName: 'คุณ สมศักดิ์ ส***',
-            hn: 'HN 67-041903',
+            hn: 'HN 67-0419xx',
             department: 'ทันตกรรม',
             labType: 'Vitalsign / Lab',
-            labStatus: 'กำลังตรวจ',
+            labStatus: 'รอผลตรวจ',
             sentAt: new Date(now.getTime() - 25 * 60000),
+            vitalsignChecked: true,
         },
         {
             id: 'lab3',
-            queueNumber: 'SR-010',
-            patientName: 'คุณ กมลวรรณ ปรีชา',
-            hn: 'HN 67-051890',
-            department: 'ศัลยกรรม',
-            labType: 'เอกซเรย์ช่องท้อง (X-Ray)',
-            labStatus: 'รอผล X-Ray',
-            sentAt: new Date(now.getTime() - 20 * 60000),
-        },
-        {
-            id: 'lab4',
-            queueNumber: 'P-023',
-            patientName: 'ด.ช. ภัทรกร มีทรัพย์',
-            hn: 'HN 67-060455',
-            department: 'กุมารเวชกรรม',
-            labType: 'พ่นยาขยายหลอดลม',
-            labStatus: 'กำลังตรวจ',
-            sentAt: new Date(now.getTime() - 12 * 60000),
+            queueNumber: 'W-099',
+            patientName: 'คุณ สมศักดิ์ ส***',
+            hn: 'HN 67-0419xx',
+            department: 'ทันตกรรม',
+            labType: 'Vitalsign / Lab',
+            labStatus: 'กำลังตรวจ Vitalsign / Lab',
+            sentAt: new Date(now.getTime() - 25 * 60000),
+            vitalsignChecked: false,
         },
     ];
 
-    // Pre-fill rooms
+    // Pre-fill rooms matching screenshot: Room 1 occupied, Rooms 2-5 vacant
     state.rooms = [
         {
             id: 1,
@@ -471,66 +436,36 @@ function initializeData() {
             department: 'ทันตกรรม',
             patient: {
                 id: 'r1',
-                queueNumber: 'S-095',
-                patientName: 'คุณ สมชาย มีสุข',
-                hn: 'HN 67-041904',
+                queueNumber: 'S-102',
+                patientName: 'คุณ สมศักดิ์ ส***',
+                hn: 'HN 67-0419xx',
                 department: 'ทันตกรรม',
                 sentAt: new Date(now.getTime() - 25 * 60000),
-                status: 'waiting',
+                status: 'examining',
             }
         },
         {
             id: 2,
             name: 'ห้องตรวจที่ 2',
             department: 'ทันตกรรม',
-            patient: {
-                id: 'r2',
-                queueNumber: 'S-096',
-                patientName: 'คุณ วิภาดา เจริญกุล',
-                hn: 'HN 67-041905',
-                department: 'ทันตกรรม',
-                sentAt: new Date(now.getTime() - 15 * 60000),
-                status: 'examining',
-            }
+            patient: null,
         },
         {
             id: 3,
             name: 'ห้องตรวจที่ 3',
-            department: 'อายุรกรรม',
-            patient: {
-                id: 'r3',
-                queueNumber: 'M-038',
-                patientName: 'คุณ พิมพ์ใจ แสงทอง',
-                hn: 'HN 67-046633',
-                department: 'อายุรกรรม',
-                sentAt: new Date(now.getTime() - 18 * 60000),
-                status: 'examining',
-            }
+            department: 'ทันตกรรม',
+            patient: null,
         },
         {
             id: 4,
             name: 'ห้องตรวจที่ 4',
-            department: 'อายุรกรรม',
+            department: 'ทันตกรรม',
             patient: null,
         },
         {
             id: 5,
             name: 'ห้องตรวจที่ 5',
-            department: 'ศัลยกรรม',
-            patient: {
-                id: 'r5',
-                queueNumber: 'SR-008',
-                patientName: 'คุณ วีระชาติ สุขสม',
-                hn: 'HN 67-050112',
-                department: 'ศัลยกรรม',
-                sentAt: new Date(now.getTime() - 10 * 60000),
-                status: 'waiting',
-            }
-        },
-        {
-            id: 6,
-            name: 'ห้องตรวจที่ 6',
-            department: 'กุมารเวชกรรม',
+            department: 'ทันตกรรม',
             patient: null,
         },
     ];
@@ -646,15 +581,16 @@ function updateStats() {
     const statDoneCountEl = document.getElementById('stat-done-count');
     if (statDoneCountEl) statDoneCountEl.textContent = state.completedToday;
 
-    // Column Headers
-    const colWaitCountEl = document.getElementById('col-waiting-count');
-    if (colWaitCountEl) colWaitCountEl.textContent = waitingFiltered.length;
+    // Column Badges
+    const colWaitBadge = document.getElementById('col-waiting-count-badge');
+    if (colWaitBadge) colWaitBadge.textContent = `กำลังรอ ${waitingFiltered.length} ราย`;
 
-    const colLabCountEl = document.getElementById('col-lab-count');
-    if (colLabCountEl) colLabCountEl.textContent = labFiltered.length;
+    const colLabBadge = document.getElementById('col-lab-count-badge');
+    if (colLabBadge) colLabBadge.textContent = `กำลังตรวจ ${labFiltered.length} ราย`;
 
-    const colRoomsActiveEl = document.getElementById('col-rooms-active');
-    if (colRoomsActiveEl) colRoomsActiveEl.textContent = `Active ${roomsFiltered.length} ห้อง`;
+    const vacantRoomsCount = state.rooms.filter(r => !r.patient).length;
+    const colRoomsBadge = document.getElementById('col-rooms-count-badge');
+    if (colRoomsBadge) colRoomsBadge.textContent = `ว่าง ${vacantRoomsCount}/${state.rooms.length} ห้อง`;
 
     // Department Pill Badge Counts (Total active in dept = waiting + lab + examining)
     const getDeptTotal = (deptName) => {
@@ -704,9 +640,12 @@ function renderWaitingQueue() {
 
     let filtered = state.waitingQueue;
 
-    // Filter by type (appointment / walkin)
-    if (state.currentFilter === 'appointment') filtered = filtered.filter(q => q.type === 'appointment');
-    if (state.currentFilter === 'walkin') filtered = filtered.filter(q => q.type === 'walkin');
+    // Filter by type filter pills (all / appointment / walkin)
+    if (state.waitingFilter === 'appointment') {
+        filtered = filtered.filter(q => q.type === 'appointment');
+    } else if (state.waitingFilter === 'walkin') {
+        filtered = filtered.filter(q => q.type === 'walkin');
+    }
 
     // Filter by department
     if (state.currentDepartment !== 'all') {
@@ -723,10 +662,18 @@ function renderWaitingQueue() {
         );
     }
 
+    // Update column badge
+    const badgeEl = document.getElementById('col-waiting-count-badge');
+    if (badgeEl) {
+        badgeEl.textContent = `กำลังรอ ${filtered.length} ราย`;
+    }
+
     if (filtered.length === 0) {
         container.innerHTML = `
         <div class="column-empty-state">
-            <div class="column-empty-icon">✓</div>
+            <div class="column-empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="28" height="28"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
             <p>ไม่มีคิวรอเรียกตรวจ${state.currentDepartment !== 'all' ? `<br><strong>แผนก${state.currentDepartment}</strong>` : ''}</p>
         </div>`;
         return;
@@ -735,34 +682,38 @@ function renderWaitingQueue() {
     container.innerHTML = filtered.map((q) => {
         const waitMinutes = Math.floor((Date.now() - q.enteredAt.getTime()) / 60000);
         const isAppointment = q.type === 'appointment';
-        const isTransfer = q.type === 'transfer';
-        let tagTypeClass = isAppointment ? 'tag-appointment' : 'tag-walkin';
-        let tagTypeLabel = isAppointment ? 'นัดหมาย' : 'Walk-in';
-        if (isTransfer) {
-            tagTypeClass = 'tag-transfer';
-            tagTypeLabel = '🔀 ส่งต่อ';
-        }
+        const isUrgent = q.isUrgent;
         const lateClass = q.isLate ? 'late-arrival' : '';
-        const timeTagClass = q.isLate ? 'tag-appointment-time late' : 'tag-appointment-time';
+
+        // Badge pill
+        let typeBadgeHtml = '';
+        if (isUrgent) {
+            typeBadgeHtml = `<span class="card-badge-urgent">ด่วน</span>`;
+        } else if (isAppointment) {
+            typeBadgeHtml = `<span class="card-badge-apt">นัดหมาย</span>`;
+        } else {
+            typeBadgeHtml = `<span class="card-badge-walkin">Walk in</span>`;
+        }
 
         return `
-        <div class="queue-card ${lateClass}" data-id="${q.id}">
+        <div class="queue-card ${lateClass} ${isUrgent ? 'urgent-card' : ''}" data-id="${q.id}">
             <div class="card-header">
                 <span class="queue-number">${q.queueNumber}</span>
                 <div class="card-tags">
-                    <span class="${timeTagClass}">
-                        ${q.isLate ? '⚠️' : '🕐'} ${isTransfer ? 'ส่งต่อเมื่อ' : 'นัด'} ${q.appointmentTime} น.
+                    <span class="tag-appointment-time">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        นัด ${q.appointmentTime} น.
                     </span>
-                    <span class="tag ${tagTypeClass}">${tagTypeLabel}</span>
+                    ${typeBadgeHtml}
                 </div>
             </div>
             <div class="card-patient-name">${q.patientName} (${q.hn})</div>
-            <div class="card-department">
+            <div class="card-meta-row">
                 ${getDeptBadge(q.department)}
                 <span class="card-wait-time">รอมาแล้ว ${waitMinutes} นาที</span>
             </div>
-            ${q.transferFrom ? `<div style="font-size:0.75rem; color:#1D4ED8; background:#EFF6FF; padding:3px 8px; border-radius:6px; margin:4px 0;">🔀 ส่งต่อจากแผนก${q.transferFrom}${q.transferReason ? `: ${q.transferReason}` : ''}</div>` : ''}
-            ${q.isLate ? `<div class="late-warning">⚠️ มาสาย > 30น. (ย้ายต่อท้าย)</div>` : ''}
+            ${q.transferFrom ? `<div style="font-size:0.75rem; color:#1D4ED8; background:#EFF6FF; padding:3px 8px; border-radius:6px; margin:4px 0; display:flex; align-items:center; gap:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>ส่งต่อจากแผนก${q.transferFrom}${q.transferReason ? `: ${q.transferReason}` : ''}</span></div>` : ''}
+            ${q.isLate ? `<div class="late-warning" style="display:flex; align-items:center; gap:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>มาสาย > 30น. (ย้ายต่อท้าย)</span></div>` : ''}
             <div class="card-actions">
                 <button class="btn-action btn-arrow" onclick="moveQueueUp('${q.id}')" title="เลื่อนคิวขึ้น">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
@@ -775,16 +726,16 @@ function renderWaitingQueue() {
                     ข้ามคิว
                 </button>
                 <button class="btn-action" onclick="recallQueue('${q.id}')" title="เรียกซ้ำ">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                     เรียกซ้ำ
                 </button>
-                <button class="btn-action btn-urgent" onclick="callUrgentQueue('${q.id}')" title="เรียกคิวด่วน / แทรกคิวกระทันหัน">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <button class="btn-action btn-urgent" onclick="callUrgentQueue('${q.id}')" title="เรียกคิวด่วน">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     เรียกด่วน
                 </button>
-                <button class="btn-action btn-call" onclick="callQueue('${q.id}')" title="เรียกคิว">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                    เรียกคิว
+                <button class="btn-action btn-call-lab" onclick="callQueue('${q.id}')" title="ส่งเข้าตรวจ Lab">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    เข้าตรวจ lab
                 </button>
             </div>
         </div>`;
@@ -798,6 +749,13 @@ function renderLabQueue() {
 
     let filtered = state.labQueue;
 
+    // Filter by labFilter pills (all / waiting_result / vitalsign)
+    if (state.labFilter === 'waiting_result') {
+        filtered = filtered.filter(q => q.vitalsignChecked === true || q.labStatus === 'รอผลตรวจ');
+    } else if (state.labFilter === 'vitalsign') {
+        filtered = filtered.filter(q => q.vitalsignChecked !== true || q.labStatus.includes('Vitalsign'));
+    }
+
     // Filter by department
     if (state.currentDepartment !== 'all') {
         filtered = filtered.filter(q => q.department === state.currentDepartment);
@@ -813,10 +771,18 @@ function renderLabQueue() {
         );
     }
 
+    // Update column badge
+    const badgeEl = document.getElementById('col-lab-count-badge');
+    if (badgeEl) {
+        badgeEl.textContent = `กำลังตรวจ ${filtered.length} ราย`;
+    }
+
     if (filtered.length === 0) {
         container.innerHTML = `
         <div class="column-empty-state">
-            <div class="column-empty-icon">✓</div>
+            <div class="column-empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="28" height="28"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
             <p>ไม่มีคิวรอผลตรวจ${state.currentDepartment !== 'all' ? `<br><strong>แผนก${state.currentDepartment}</strong>` : ''}</p>
         </div>`;
         return;
@@ -826,28 +792,41 @@ function renderLabQueue() {
         const sentMinutes = Math.floor((Date.now() - q.sentAt.getTime()) / 60000);
         const sentTime = `${String(q.sentAt.getHours()).padStart(2,'0')}:${String(q.sentAt.getMinutes()).padStart(2,'0')}`;
         const isUrgent = q.isUrgent;
-        const statusClass = isUrgent ? 'lab-status-badge urgent' : (q.labStatus === 'รอผล X-Ray' ? 'lab-status-badge xray' : 'lab-status-badge');
         const cardUrgentClass = isUrgent ? 'urgent-card' : '';
+        const isVitalsignDone = !!q.vitalsignChecked;
+
+        // Label for time: if Vitalsign done -> ตรวจเสร็จ, else ส่งเก็บเมื่อ
+        const timePrefix = isVitalsignDone ? 'ตรวจเสร็จ' : 'ส่งเก็บเมื่อ';
 
         return `
         <div class="lab-card ${cardUrgentClass}" data-id="${q.id}">
             <div class="lab-card-header">
                 <span class="lab-queue-number">${q.queueNumber}</span>
-                <span class="${statusClass}">${q.labStatus}</span>
+                <span class="lab-status-badge ${isVitalsignDone ? 'waiting-result' : ''}">${q.labStatus}</span>
             </div>
             <div class="lab-card-body">
                 <div class="lab-patient-name">${q.patientName} (${q.hn})</div>
-                <div class="lab-dept" style="margin-bottom:6px;">
+                <div class="lab-meta-row">
                     ${getDeptBadge(q.department)}
+                    <span class="lab-meta-time">${timePrefix} ${sentTime} น. (ผ่านไป ${sentMinutes} นาที)</span>
                 </div>
-                <div class="lab-time-info">ส่งตรวจเมื่อ ${sentTime} น. (ผ่านไป ${sentMinutes} นาที)</div>
-                <div class="lab-test-type">การตรวจ: ${q.labType}</div>
             </div>
-            <div class="lab-card-actions">
-                <button class="btn-send-room" onclick="sendBackToQueue('${q.id}')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 18l-6-6 6-6"/></svg>
+            <div class="lab-card-footer">
+                <label class="vitalsign-checkbox-label">
+                    <input type="checkbox" ${isVitalsignDone ? 'checked' : ''} onchange="toggleVitalsign('${q.id}', this.checked)">
+                    <span>ตรวจ Vitalsign แล้ว</span>
+                </label>
+                ${isVitalsignDone ? `
+                <button class="btn-send-room enabled active-enabled" onclick="sendBackToQueue('${q.id}')" title="ส่งเข้าห้องตรวจ">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6"/></svg>
                     ส่งเข้าห้องตรวจ
                 </button>
+                ` : `
+                <button class="btn-send-room disabled" onclick="showVitalsignWarning('${q.id}')" title="กรุณาติ๊กตรวจ Vitalsign ก่อนส่งเข้าห้องตรวจ">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6"/></svg>
+                    ส่งเข้าห้องตรวจ
+                </button>
+                `}
             </div>
         </div>`;
     }).join('');
@@ -859,18 +838,36 @@ function renderRooms() {
     if (!container) return;
 
     let displayRooms = state.rooms;
+
+    // Filter by department
     if (state.currentDepartment !== 'all') {
-        displayRooms = state.rooms.filter(r =>
+        displayRooms = displayRooms.filter(r =>
             r.department === state.currentDepartment ||
             (r.patient && r.patient.department === state.currentDepartment)
         );
     }
 
+    // Filter by roomFilter pills (all / vacant / occupied)
+    if (state.roomFilter === 'vacant') {
+        displayRooms = displayRooms.filter(r => !r.patient);
+    } else if (state.roomFilter === 'occupied') {
+        displayRooms = displayRooms.filter(r => !!r.patient);
+    }
+
+    // Update column badge
+    const vacantCount = state.rooms.filter(r => !r.patient).length;
+    const badgeEl = document.getElementById('col-rooms-count-badge');
+    if (badgeEl) {
+        badgeEl.textContent = `ว่าง ${vacantCount}/${state.rooms.length} ห้อง`;
+    }
+
     if (displayRooms.length === 0) {
         container.innerHTML = `
         <div class="column-empty-state">
-            <div class="column-empty-icon">🏥</div>
-            <p>ไม่มีห้องตรวจสำหรับ<strong>แผนก${state.currentDepartment}</strong></p>
+            <div class="column-empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 10h6"/><path d="M12 7v6"/></svg>
+            </div>
+            <p>ไม่มีห้องตรวจตามตัวกรองที่เลือก${state.currentDepartment !== 'all' ? `<br><strong>แผนก${state.currentDepartment}</strong>` : ''}</p>
         </div>`;
         return;
     }
@@ -879,39 +876,114 @@ function renderRooms() {
         if (room.patient) {
             const sentMinutes = Math.floor((Date.now() - room.patient.sentAt.getTime()) / 60000);
             const sentTime = `${String(room.patient.sentAt.getHours()).padStart(2,'0')}:${String(room.patient.sentAt.getMinutes()).padStart(2,'0')}`;
-            const isExamining = room.patient.status === 'examining';
-            const badgeClass = isExamining ? 'examining' : 'waiting';
-            const badgeText = isExamining ? 'แพทย์กำลังตรวจ' : 'รอแพทย์ตรวจ';
             return `
             <div class="room-card" data-room="${room.id}">
                 <div class="room-header">
-                    <span class="room-dot occupied"></span>
-                    <span class="room-name">${room.name}</span>
-                    <span class="room-dept-tag">${room.department}</span>
-                    <span class="room-doctor-badge ${badgeClass}">${badgeText}</span>
+                    <div class="room-title-left">
+                        <span class="room-dot-orange"></span>
+                        <span class="room-name">${room.name}</span>
+                    </div>
+                    <span class="room-doctor-badge examining">แพทย์กำลังตรวจ</span>
                 </div>
                 <div class="room-content">
                     <div class="room-queue-number">${room.patient.queueNumber}</div>
                     <div class="room-patient-name">${room.patient.patientName} (${room.patient.hn})</div>
-                    <div class="room-dept" style="margin-bottom:6px;">
+                    <div class="room-meta-row">
                         ${getDeptBadge(room.patient.department)}
+                        <span class="room-send-time">ส่งตรวจ ${sentTime} น. (ผ่านไป ${sentMinutes} นาที)</span>
                     </div>
-                    <div class="room-send-time">ส่งตรวจ ${sentTime} น. (ผ่านไป ${sentMinutes} นาที)</div>
                 </div>
             </div>`;
         } else {
             return `
-            <div class="room-card" data-room="${room.id}">
+            <div class="room-card vacant" data-room="${room.id}">
                 <div class="room-header">
-                    <span class="room-dot vacant"></span>
-                    <span class="room-name">${room.name}</span>
-                    <span class="room-dept-tag">${room.department}</span>
+                    <div class="room-title-left">
+                        <span class="room-dot-teal"></span>
+                        <span class="room-name">${room.name}</span>
+                    </div>
                 </div>
-                <div class="room-vacant-text">ว่าง</div>
+                <div class="room-vacant-watermark">ว่าง</div>
             </div>`;
         }
     }).join('');
 }
+
+// ============ COLUMN FILTERS ============
+function setWaitingFilter(filterType) {
+    state.waitingFilter = filterType;
+    const container = document.getElementById('waiting-filters');
+    if (container) {
+        container.querySelectorAll('.filter-pill-btn').forEach(btn => {
+            if (btn.dataset.filter === filterType) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+    renderWaitingQueue();
+}
+
+function setLabFilter(filterType) {
+    state.labFilter = filterType;
+    const container = document.getElementById('lab-filters');
+    if (container) {
+        container.querySelectorAll('.filter-pill-btn').forEach(btn => {
+            if (btn.dataset.filter === filterType) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+    renderLabQueue();
+}
+
+function setRoomFilter(filterType) {
+    state.roomFilter = filterType;
+    const container = document.getElementById('room-filters');
+    if (container) {
+        container.querySelectorAll('.filter-pill-btn').forEach(btn => {
+            if (btn.dataset.filter === filterType) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+    renderRooms();
+}
+
+// Toggle Vitalsign checked status for lab queue card
+function toggleVitalsign(labId, isChecked) {
+    const item = state.labQueue.find(q => q.id === labId);
+    if (!item) return;
+
+    item.vitalsignChecked = isChecked;
+    if (isChecked) {
+        item.labStatus = 'รอผลตรวจ';
+        showToast(`คิว ${item.queueNumber} ตรวจ Vitalsign เรียบร้อยแล้ว - สามารถส่งเข้าห้องตรวจได้`, 'success');
+    } else {
+        item.labStatus = 'กำลังตรวจ Vitalsign / Lab';
+        showToast(`ยกเลิกสถานะตรวจ Vitalsign ของคิว ${item.queueNumber}`, 'info');
+    }
+    renderLabQueue();
+    updateStats();
+}
+
+function showVitalsignWarning(labId) {
+    const item = state.labQueue.find(q => q.id === labId);
+    const qNum = item ? item.queueNumber : '';
+    showToast(`⚠️ คิว ${qNum} ยังไม่ได้ตรวจ Vitalsign กรุณาทำเครื่องหมายตรวจ Vitalsign ก่อนส่งเข้าห้องตรวจ`, 'warning');
+}
+
+// Expose handlers to window for inline onclick/onchange in HTML
+window.setWaitingFilter = setWaitingFilter;
+window.setLabFilter = setLabFilter;
+window.setRoomFilter = setRoomFilter;
+window.toggleVitalsign = toggleVitalsign;
+window.showVitalsignWarning = showVitalsignWarning;
 
 // ============ ACTIONS ============
 
@@ -1437,12 +1509,12 @@ function getReportsCalculatedData() {
     const multiplier = dateRange === 'week' ? 6 : (dateRange === 'month' ? 24 : 1);
 
     const depts = [
-        { name: 'อายุรกรรม', icon: '🩺', baseWait: 18, baseExam: 15, baseDone: 9 },
-        { name: 'ทันตกรรม', icon: '🦷', baseWait: 12, baseExam: 20, baseDone: 7 },
-        { name: 'ศัลยกรรม', icon: '✂️', baseWait: 22, baseExam: 18, baseDone: 4 },
-        { name: 'กุมารเวชกรรม', icon: '👶', baseWait: 14, baseExam: 12, baseDone: 5 },
-        { name: 'จักษุวิทยา', icon: '👁️', baseWait: 11, baseExam: 10, baseDone: 2 },
-        { name: 'กระดูกและข้อ', icon: '🦴', baseWait: 16, baseExam: 16, baseDone: 1 },
+        { name: 'อายุรกรรม', icon: getDeptIconSvg('อายุรกรรม'), baseWait: 18, baseExam: 15, baseDone: 9 },
+        { name: 'ทันตกรรม', icon: getDeptIconSvg('ทันตกรรม'), baseWait: 12, baseExam: 20, baseDone: 7 },
+        { name: 'ศัลยกรรม', icon: getDeptIconSvg('ศัลยกรรม'), baseWait: 22, baseExam: 18, baseDone: 4 },
+        { name: 'กุมารเวชกรรม', icon: getDeptIconSvg('กุมารเวชกรรม'), baseWait: 14, baseExam: 12, baseDone: 5 },
+        { name: 'จักษุวิทยา', icon: getDeptIconSvg('จักษุวิทยา'), baseWait: 11, baseExam: 10, baseDone: 2 },
+        { name: 'กระดูกและข้อ', icon: getDeptIconSvg('กระดูกและข้อ'), baseWait: 16, baseExam: 16, baseDone: 1 },
     ];
 
     const deptStats = depts.map(d => {
@@ -1457,13 +1529,13 @@ function getReportsCalculatedData() {
 
         const activeLoad = waiting + examining + lab;
         let density = 'normal';
-        let densityLabel = '🟢 ปกติ';
+        let densityLabel = 'ปกติ';
         if (activeLoad >= 4) {
             density = 'high';
-            densityLabel = '🔴 หนาแน่นสูง';
+            densityLabel = 'หนาแน่นสูง';
         } else if (activeLoad >= 2) {
             density = 'moderate';
-            densityLabel = '🟡 ปานกลาง';
+            densityLabel = 'ปานกลาง';
         }
 
         return {
@@ -1636,7 +1708,7 @@ function renderReportsDashboard() {
                 <td style="color:#D97706;"><strong>${totWaiting} คน</strong></td>
                 <td><strong>${avgWait} นาที</strong></td>
                 <td style="color:#15803D;"><strong>${completionRate}%</strong></td>
-                <td><span class="density-pill normal">🟢 ระบบคล่องตัว</span></td>
+                <td><span class="density-pill normal">ระบบคล่องตัว</span></td>
             </tr>`;
         }
     }
@@ -1961,7 +2033,9 @@ function renderAppointments() {
         tbody.innerHTML = `
             <tr>
                 <td colspan="7" style="text-align:center; padding: 42px 20px; color: var(--text-muted);">
-                    <div style="font-size: 1.8rem; margin-bottom: 8px;">📅</div>
+                    <div style="margin-bottom: 8px; color: var(--text-muted);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="36" height="36"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
                     <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 4px;">ไม่พบรายการนัดหมายตามเงื่อนไขที่เลือก</div>
                     <div style="font-size: 0.82rem;">ลองปรับตัวกรอง หรือคลิก "+ สร้างนัดหมายใหม่" เพื่อเพิ่มนัดหมาย</div>
                 </td>
@@ -1986,13 +2060,13 @@ function renderAppointments() {
         // Status Badge
         let statusBadgeHtml = '';
         if (appt.checkedIn) {
-            statusBadgeHtml = `<span class="appt-status-pill checked-in">🟣 เช็คอินเข้าระบบแล้ว</span>`;
+            statusBadgeHtml = `<span class="appt-status-pill checked-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>เช็คอินแล้ว</span>`;
         } else if (appt.status === 'confirmed') {
-            statusBadgeHtml = `<span class="appt-status-pill confirmed">🟢 ยืนยันนัด</span>`;
+            statusBadgeHtml = `<span class="appt-status-pill confirmed"><svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10" style="vertical-align:middle;margin-right:4px;"><circle cx="6" cy="6" r="5"/></svg>ยืนยันนัด</span>`;
         } else if (appt.status === 'rescheduled') {
             statusBadgeHtml = `
                 <div>
-                    <span class="appt-status-pill rescheduled">🟡 เลื่อนนัดแล้ว</span>
+                    <span class="appt-status-pill rescheduled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>เลื่อนนัดแล้ว</span>
                     <div class="appt-sub-note">นัดเดิม: ${formatThaiDate(appt.oldDate)} ${appt.oldTime || ''} น.</div>
                     ${appt.rescheduleReason ? `<div class="appt-sub-note" style="color:var(--text-secondary)">เหตุผล: ${appt.rescheduleReason}</div>` : ''}
                 </div>
@@ -2000,7 +2074,7 @@ function renderAppointments() {
         } else if (appt.status === 'cancelled') {
             statusBadgeHtml = `
                 <div>
-                    <span class="appt-status-pill cancelled">🔴 ยกเลิกนัด</span>
+                    <span class="appt-status-pill cancelled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>ยกเลิกนัด</span>
                     ${appt.cancelReason ? `<div class="appt-cancel-note">เหตุผล: ${appt.cancelReason}</div>` : ''}
                 </div>
             `;
@@ -2011,8 +2085,9 @@ function renderAppointments() {
         if (appt.checkedIn) {
             actionButtonsHtml = `
                 <div class="appt-action-buttons">
-                    <span style="font-size:0.78rem; font-weight:600; color:#4338CA; background:#EEF2FF; padding:4px 10px; border-radius:var(--radius-sm); border:1px solid #C7D2FE;">
-                        ✓ รอพบแพทย์
+                    <span style="font-size:0.78rem; font-weight:600; color:#4338CA; background:#EEF2FF; padding:4px 10px; border-radius:var(--radius-sm); border:1px solid #C7D2FE; display:inline-flex; align-items:center; gap:4px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+                        รอพบแพทย์
                     </span>
                 </div>
             `;
@@ -3441,11 +3516,14 @@ function initSystemSettings() {
 
 // ============ INIT ============
 document.addEventListener('DOMContentLoaded', () => {
-    // Restore sidebar collapse preference
+    // Restore sidebar collapse preference (default is collapsed as per UI)
     const savedCollapsed = localStorage.getItem('sidebarCollapsed');
-    if (savedCollapsed === 'true') {
-        const sidebar = document.getElementById('sidebar');
-        const layout = document.querySelector('.app-layout');
+    const sidebar = document.getElementById('sidebar');
+    const layout = document.querySelector('.app-layout');
+    if (savedCollapsed === 'false') {
+        if (sidebar) sidebar.classList.remove('collapsed');
+        if (layout) layout.classList.remove('sidebar-collapsed');
+    } else {
         if (sidebar) sidebar.classList.add('collapsed');
         if (layout) layout.classList.add('sidebar-collapsed');
     }

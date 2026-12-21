@@ -3481,11 +3481,14 @@ function initSystemSettings() {
 
 // ============ INIT ============
 document.addEventListener('DOMContentLoaded', () => {
-    // Restore sidebar collapse preference
+    // Restore sidebar collapse preference (default is collapsed as per UI)
     const savedCollapsed = localStorage.getItem('sidebarCollapsed');
-    if (savedCollapsed === 'true') {
-        const sidebar = document.getElementById('sidebar');
-        const layout = document.querySelector('.app-layout');
+    const sidebar = document.getElementById('sidebar');
+    const layout = document.querySelector('.app-layout');
+    if (savedCollapsed === 'false') {
+        if (sidebar) sidebar.classList.remove('collapsed');
+        if (layout) layout.classList.remove('sidebar-collapsed');
+    } else {
         if (sidebar) sidebar.classList.add('collapsed');
         if (layout) layout.classList.add('sidebar-collapsed');
     }
