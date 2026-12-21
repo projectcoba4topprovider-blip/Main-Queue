@@ -116,7 +116,11 @@
                         <span class="action-btn-text">จำลองมาสาย</span>
                     </button>
                 </div>
-                <a href="doctor.html" class="btn-simulate btn-go-doctor" data-tooltip="ไปหน้าแพทย์" style="margin-top:8px;text-decoration:none;text-align:center;background:rgba(77,208,225,0.15);border-color:rgba(77,208,225,0.3);color:#4DD0E1;">
+                <a href="patient.html" class="btn-simulate" data-tooltip="ไปหน้าแอพคนไข้ (Mobile)" style="margin-top:8px;text-decoration:none;text-align:center;background:rgba(0, 150, 136, 0.15);border-color:rgba(0, 150, 136, 0.35);color:#26A69A;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span class="action-btn-text">📱 แอพคนไข้ (Mobile)</span>
+                </a>
+                <a href="doctor.html" class="btn-simulate btn-go-doctor" data-tooltip="ไปหน้าแพทย์" style="margin-top:6px;text-decoration:none;text-align:center;background:rgba(77,208,225,0.15);border-color:rgba(77,208,225,0.3);color:#4DD0E1;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
                     <span class="action-btn-text">ไปหน้าแพทย์</span>
                 </a>
@@ -754,13 +758,301 @@
                 </div>
             </div>
 
-            <!-- ======== PAGE: SETTINGS ======== -->
+            <!-- ======== PAGE: SETTINGS (ตั้งค่าระบบ) ======== -->
             <div class="page-content" id="page-settings">
-                <div class="settings-page">
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5" width="64" height="64"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                        <h3>ตั้งค่าระบบ</h3>
-                        <p>ฟีเจอร์ตั้งค่าจะเปิดให้ใช้งานเร็วๆ นี้</p>
+                <div class="settings-container">
+                    <!-- Top Settings Header -->
+                    <div class="settings-header-banner">
+                        <div class="settings-header-text">
+                            <h2>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                                <span>ตั้งค่าระบบจัดการคิว (System Configuration)</span>
+                            </h2>
+                            <p>กำหนดค่าระบบเสียงเรียกคิว กฎการจัดการเวลา ข้อมูลสถานพยาบาล และการสำรองข้อมูล</p>
+                        </div>
+                        <div class="settings-header-actions">
+                            <button type="button" class="btn-settings-save" onclick="saveSystemSettingsFromUI()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                <span>บันทึกการตั้งค่า</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Settings Category Grid -->
+                    <div class="settings-grid">
+                        <!-- 1. Sound & Announcement -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon teal">🔊</div>
+                                <div>
+                                    <h3>ระบบเสียงเรียกคิวและการประกาศ (Sound & Voice)</h3>
+                                    <p>ปรับแต่งเสียงกระดิ่งเตือน ระดับเสียง และการอ่านชื่อผู้ป่วย</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">เปิดใช้งานเสียงเรียกคิวอัตโนมัติ (Master Sound)</label>
+                                        <span class="setting-desc">ส่งเสียงเตือนและเสียงพูดเมื่อมีการกดเรียกคิวผู้ป่วย</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="setting-sound-enabled" onchange="soundManager.toggle(this.checked)">
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">ระดับความดังเสียง (Volume)</label>
+                                        <span class="setting-desc">ปรับความดังเสียงเตือนกระดิ่งและเสียงพูด (<span id="setting-vol-text">85%</span>)</span>
+                                    </div>
+                                    <input type="range" class="setting-range" id="setting-sound-volume" min="10" max="100" value="85" oninput="updateSettingVolumeText(this.value)">
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">ความเร็วเสียงอ่าน (Speech Rate)</label>
+                                        <span class="setting-desc">ความเร็วในการออกเสียงอ่านภาษาไทย</span>
+                                    </div>
+                                    <select class="setting-select" id="setting-speech-rate">
+                                        <option value="0.8">ช้าชัดเจน (0.8x)</option>
+                                        <option value="1.0" selected>ความเร็วปกติ (1.0x)</option>
+                                        <option value="1.15">เร็วเล็กน้อย (1.15x)</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">รูปแบบเสียงสัญญาณกระดิ่ง (Chime Melodic Tone)</label>
+                                        <span class="setting-desc">เลือกโทนเสียงดนตรีก่อนเริ่มประกาศ</span>
+                                    </div>
+                                    <select class="setting-select" id="setting-chime-tone">
+                                        <option value="hospital" selected>🔔 ติ่งหน่อง 2 จังหวะ (Hospital Melodic)</option>
+                                        <option value="urgent">⚡ เสียงเตือนเร่งด่วน 3 โทน (Urgent Alert)</option>
+                                        <option value="classic">🎵 กระดิ่งซอฟต์คลาสสิก (Soft Classic)</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">อ่านชื่อผู้ป่วยตามหลังหมายเลขคิว</label>
+                                        <span class="setting-desc">เช่น "ขอเชิญหมายเลขคิว A001 คุณสมชาย..."</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="setting-announce-name" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">จำนวนครั้งในการประกาศซ้ำ</label>
+                                        <span class="setting-desc">จำนวนรอบการพูดประกาศต่อการกด 1 ครั้ง</span>
+                                    </div>
+                                    <select class="setting-select" id="setting-repeat-count">
+                                        <option value="1" selected>ประกาศ 1 รอบ</option>
+                                        <option value="2">ประกาศซ้ำ 2 รอบ</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-test-box">
+                                    <button type="button" class="btn-test-sound" onclick="testQueueSoundAnnouncement()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                        <span>ทดสอบฟังเสียงเรียกคิว (Test Call)</span>
+                                    </button>
+                                    <span class="test-sound-hint">กดเพื่อฟังตัวอย่างโทนเสียงและคำอ่านจำลอง</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Queue Rules & Timing Thresholds -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon amber">⏱️</div>
+                                <div>
+                                    <h3>เกณฑ์เวลาและกฎการจัดการคิว (Queue Rules & Timing)</h3>
+                                    <p>กำหนดเกณฑ์การแจ้งเตือนคิวมาสายและการแทรกคิว</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">เกณฑ์เวลานับเป็น "คิวมาสาย" (Overdue Threshold)</label>
+                                        <span class="setting-desc">เวลารอคอยเกินกี่นาทีจะแสดงสถานะเตือนสีส้ม</span>
+                                    </div>
+                                    <select class="setting-select" id="setting-late-threshold">
+                                        <option value="15">15 นาที</option>
+                                        <option value="20">20 นาที</option>
+                                        <option value="30" selected>30 นาที (ค่ามาตรฐาน)</option>
+                                        <option value="45">45 นาที</option>
+                                        <option value="60">60 นาที</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">เวลาเฉลี่ยโดยประมาณต่อการตรวจ (Est. Service Time)</label>
+                                        <span class="setting-desc">ใช้ในการคำนวณเวลารอคอยเฉลี่ยให้ผู้ป่วย</span>
+                                    </div>
+                                    <select class="setting-select" id="setting-avg-service">
+                                        <option value="10">10 นาที / ท่าน</option>
+                                        <option value="15" selected>15 นาที / ท่าน (ค่าแนะนำ)</option>
+                                        <option value="20">20 นาที / ท่าน</option>
+                                        <option value="30">30 นาที / ท่าน</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">อนุญาตให้แทรกคิวด่วนฉุกเฉิน (Emergency Queues)</label>
+                                        <span class="setting-desc">เปิดให้มีปุ่มแทรกคิวด่วนเข้าสู่ระบบได้ทันที</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="setting-allow-urgent" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">ระบบจัดสรรห้องตรวจอัตโนมัติตามแผนก (Smart Room Match)</label>
+                                        <span class="setting-desc">แนะนำห้องตรวจที่ตรงกับแผนกและกำลังว่างเป็นลำดับแรก</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="setting-smart-room" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Hospital & Service Station Info -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon blue">🏥</div>
+                                <div>
+                                    <h3>ข้อมูลสถานพยาบาลและจุดบริการ (Hospital & Station)</h3>
+                                    <p>ข้อมูลที่จะแสดงบนหัวบัตรคิวและหน้าจอแสดงผล</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-form-group">
+                                    <label class="setting-label">ชื่อสถานพยาบาล / โรงพยาบาล</label>
+                                    <input type="text" class="setting-input" id="setting-hosp-name" value="โรงพยาบาลกรุงเทพเมดิคอล เซ็นเตอร์">
+                                </div>
+                                <div class="setting-form-group">
+                                    <label class="setting-label">สาขา / อาคาร</label>
+                                    <input type="text" class="setting-input" id="setting-hosp-branch" value="สาขาหลัก (อาคารผู้ป่วยนอก OPD)">
+                                </div>
+                                <div class="setting-form-group">
+                                    <label class="setting-label">ชื่อจุดบริการ / เคาน์เตอร์ประจำการ</label>
+                                    <input type="text" class="setting-input" id="setting-station-name" value="จุดคัดกรองและจัดการคิวกลาง (Counter 1)">
+                                </div>
+                                <div class="setting-form-group">
+                                    <label class="setting-label">เบอร์โทรศัพท์ติดต่อศูนย์ประชาสัมพันธ์</label>
+                                    <input type="text" class="setting-input" id="setting-hosp-phone" value="02-123-4567 ต่อ 101">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Display & Kiosk Configuration -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon green">🖥️</div>
+                                <div>
+                                    <h3>การแสดงผลและหน้าจอดิจิทัล (Display & Kiosk)</h3>
+                                    <p>การแสดงผลบนจอคีออสก์และป้ายข้อความวิ่ง</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">แสดงรายการคิวที่ตรวจเสร็จแล้วย้อนหลัง (History List)</label>
+                                        <span class="setting-desc">แสดงรายการคิวที่พึ่งเสร็จสิ้นในหน้าจอคิว</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="setting-show-completed" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-item-row">
+                                    <div class="setting-item-info">
+                                        <label class="setting-label">รอบเวลารีเฟรชข้อมูลหน้าจออัตโนมัติ</label>
+                                        <span class="setting-desc">ความถี่ในการอัปเดตเวลารอคิวและสถานะ</span>
+                                    </div>
+                                    <select class="setting-select" id="setting-refresh-interval">
+                                        <option value="15">ทุก 15 วินาที</option>
+                                        <option value="30" selected>ทุก 30 วินาที</option>
+                                        <option value="60">ทุก 1 นาที</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-form-group" style="margin-top:10px;">
+                                    <label class="setting-label">ข้อความประกาศบนแถบหน้าจอ (Announcement Banner)</label>
+                                    <input type="text" class="setting-input" id="setting-banner-text" value="กรุณารอเรียกหมายเลขคิวของท่าน และตรวจสอบห้องตรวจที่ระบุบนหน้าจอ">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Backup, Export & System Reset (Full Width) -->
+                        <div class="settings-card full-width">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon red">💾</div>
+                                <div>
+                                    <h3>การจัดการข้อมูลและการสำรองระบบ (Backup & System Reset)</h3>
+                                    <p>สำรองข้อมูลคิว นำเข้าข้อมูล หรือรีเซ็ตระบบเพื่อเริ่มต้นวันใหม่</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="backup-actions-grid">
+                                    <div class="backup-action-card">
+                                        <div class="backup-info">
+                                            <h4>📤 ส่งออกข้อมูลสำรอง (Export System Data)</h4>
+                                            <p>ดาวน์โหลดข้อมูลคิว นัดหมาย และการตั้งค่าทั้งหมดเป็นไฟล์ JSON เพื่อสำรองเก็บไว้</p>
+                                        </div>
+                                        <button type="button" class="btn-backup-export" onclick="exportSystemDataBackup()">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                            ดาวน์โหลดไฟล์สำรอง
+                                        </button>
+                                    </div>
+
+                                    <div class="backup-action-card">
+                                        <div class="backup-info">
+                                            <h4>📥 นำเข้าข้อมูลสำรอง (Import Data)</h4>
+                                            <p>กู้คืนข้อมูลระบบจากไฟล์ JSON สำรองที่เคยส่งออกไว้</p>
+                                        </div>
+                                        <input type="file" id="backup-import-file" accept=".json" style="display:none;" onchange="handleImportSystemData(event)">
+                                        <button type="button" class="btn-backup-import" onclick="document.getElementById('backup-import-file').click()">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                            เลือกไฟล์นำเข้า (.json)
+                                        </button>
+                                    </div>
+
+                                    <div class="backup-action-card warning-card">
+                                        <div class="backup-info">
+                                            <h4 style="color:#D97706;">🌅 รีเซ็ตคิวเริ่มวันใหม่ (Reset Daily Queue)</h4>
+                                            <p>ล้างคิวที่รอตรวจและนับจำนวนเสร็จสิ้นของวันนี้ใหม่เพื่อเริ่มรอบการทำงานวันใหม่</p>
+                                        </div>
+                                        <button type="button" class="btn-backup-reset-day" onclick="confirmResetDailyQueue()">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                                            รีเซ็ตคิวประจำวัน
+                                        </button>
+                                    </div>
+
+                                    <div class="backup-action-card danger-card">
+                                        <div class="backup-info">
+                                            <h4 style="color:#DC2626;">⚠️ คืนค่าเริ่มต้นโรงงาน (Factory Reset)</h4>
+                                            <p>ลบข้อมูลทั้งหมดและคืนค่าระบบกลับสู่สถานะเริ่มต้นเหมือนติดตั้งใหม่</p>
+                                        </div>
+                                        <button type="button" class="btn-backup-factory-reset" onclick="confirmFactoryReset()">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            คืนค่าโรงงาน
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1244,70 +1536,142 @@
         </main>
     </div>
 
-    <!-- Avatar Preset Selector Modal -->
+    <!-- Avatar Selector & Upload Modal -->
     <div class="modal-overlay" id="avatar-modal" style="display:none;" onclick="handleAvatarModalBackdrop(event)">
         <div class="modal-content avatar-modal-content" onclick="event.stopPropagation()">
             <div class="modal-header">
                 <h3>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-                        <line x1="9" y1="9" x2="9.01" y2="9"/>
-                        <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
                     </svg>
-                    เลือกรูปภาพประจำตัว (Avatar)
+                    <span>ปรับแต่งรูปภาพโปรไฟล์ (User Avatar)</span>
                 </h3>
                 <button type="button" class="modal-close" onclick="closeAvatarSelectorModal()">&times;</button>
             </div>
             <div class="modal-body">
-                <p class="modal-instruction">เลือกไอคอนตัวแทนและสีพื้นหลังสำหรับโปรไฟล์ของคุณ:</p>
-                <div class="avatar-presets-grid" id="avatar-presets-grid">
-                    <button type="button" class="avatar-option" data-emoji="👨‍💼" onclick="chooseAvatarPreset('👨‍💼')">
-                        <span class="avatar-option-icon">👨‍💼</span>
-                        <span class="avatar-option-name">เจ้าหน้าที่ชาย</span>
+                <!-- Modal Tabs -->
+                <div class="avatar-modal-tabs">
+                    <button type="button" class="avatar-modal-tab active" id="tab-btn-avatar-upload" onclick="switchAvatarModalTab('upload')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span>อัปโหลดรูปภาพส่วนตัว</span>
                     </button>
-                    <button type="button" class="avatar-option" data-emoji="👩‍💼" onclick="chooseAvatarPreset('👩‍💼')">
-                        <span class="avatar-option-icon">👩‍💼</span>
-                        <span class="avatar-option-name">เจ้าหน้าที่หญิง</span>
-                    </button>
-                    <button type="button" class="avatar-option" data-emoji="👨‍⚕️" onclick="chooseAvatarPreset('👨‍⚕️')">
-                        <span class="avatar-option-icon">👨‍⚕️</span>
-                        <span class="avatar-option-name">แพทย์ชาย</span>
-                    </button>
-                    <button type="button" class="avatar-option" data-emoji="👩‍⚕️" onclick="chooseAvatarPreset('👩‍⚕️')">
-                        <span class="avatar-option-icon">👩‍⚕️</span>
-                        <span class="avatar-option-name">แพทย์หญิง</span>
-                    </button>
-                    <button type="button" class="avatar-option" data-emoji="🧑‍⚕️" onclick="chooseAvatarPreset('🧑‍⚕️')">
-                        <span class="avatar-option-icon">🧑‍⚕️</span>
-                        <span class="avatar-option-name">พยาบาล</span>
-                    </button>
-                    <button type="button" class="avatar-option" data-emoji="🏥" onclick="chooseAvatarPreset('🏥')">
-                        <span class="avatar-option-icon">🏥</span>
-                        <span class="avatar-option-name">โรงพยาบาล</span>
-                    </button>
-                    <button type="button" class="avatar-option" data-emoji="ธพ" onclick="chooseAvatarPreset('ธพ')">
-                        <span class="avatar-option-icon text-initial">ธพ</span>
-                        <span class="avatar-option-name">ตัวย่อชื่อ</span>
+                    <button type="button" class="avatar-modal-tab" id="tab-btn-avatar-preset" onclick="switchAvatarModalTab('preset')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                        <span>เลือกไอคอน & สีพื้นหลัง</span>
                     </button>
                 </div>
 
-                <div class="avatar-bg-selector" style="margin-top:20px;">
-                    <label class="avatar-bg-label">เลือกชุดสีพื้นหลัง:</label>
-                    <div class="color-palette-options" id="color-palette-options">
-                        <button type="button" class="color-dot active" style="background:#006D6F;" onclick="chooseAvatarBg('#006D6F')" title="Teal Primary"></button>
-                        <button type="button" class="color-dot" style="background:#00574B;" onclick="chooseAvatarBg('#00574B')" title="Deep Teal"></button>
-                        <button type="button" class="color-dot" style="background:#0284C7;" onclick="chooseAvatarBg('#0284C7')" title="Sky Blue"></button>
-                        <button type="button" class="color-dot" style="background:#4F46E5;" onclick="chooseAvatarBg('#4F46E5')" title="Indigo"></button>
-                        <button type="button" class="color-dot" style="background:#7C3AED;" onclick="chooseAvatarBg('#7C3AED')" title="Purple"></button>
-                        <button type="button" class="color-dot" style="background:#059669;" onclick="chooseAvatarBg('#059669')" title="Emerald"></button>
-                        <button type="button" class="color-dot" style="background:#EA580C;" onclick="chooseAvatarBg('#EA580C')" title="Warm Orange"></button>
+                <!-- Tab 1: Upload Photo -->
+                <div class="avatar-modal-pane active" id="avatar-pane-upload">
+                    <div class="avatar-upload-section">
+                        <!-- Preview Card -->
+                        <div class="avatar-current-preview-box">
+                            <div class="avatar-preview-circle" id="avatar-modal-preview" style="background:#006D6F;">
+                                <span class="avatar-preview-emoji" id="avatar-preview-emoji">👨‍💼</span>
+                                <img src="" alt="Avatar Preview" class="avatar-preview-img" id="avatar-preview-img" style="display:none;">
+                            </div>
+                            <div class="avatar-preview-details">
+                                <h4 class="avatar-preview-title" id="avatar-preview-title">รูปโปรไฟล์ปัจจุบัน</h4>
+                                <span class="avatar-preview-status" id="avatar-preview-status">ใช้ไอคอนอิโมจิ</span>
+                                <div class="avatar-preview-actions" style="margin-top:8px;">
+                                    <button type="button" class="btn-avatar-action remove" id="btn-remove-avatar-photo" onclick="removeCustomAvatarImage()" style="display:none;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                        ลบรูป (เปลี่ยนใช้ไอคอน)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dropzone Area -->
+                        <input type="file" id="avatar-file-input" accept="image/png, image/jpeg, image/jpg, image/webp, image/gif" style="display:none;" onchange="handleAvatarFileUpload(event)">
+                        <div class="avatar-dropzone" id="avatar-dropzone" onclick="triggerAvatarFileInput()" ondragover="handleAvatarDragOver(event)" ondragleave="handleAvatarDragLeave(event)" ondrop="handleAvatarDrop(event)">
+                            <div class="dropzone-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="36" height="36">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                            </div>
+                            <div class="dropzone-text">
+                                <strong>คลิกเพื่อเลือกไฟล์รูปภาพ</strong> หรือลากรูปมาวางที่นี่
+                            </div>
+                            <div class="dropzone-hint">
+                                รองรับไฟล์ JPG, PNG, WEBP หรือ GIF (ระบบปรับขนาดให้อัตโนมัติ)
+                            </div>
+                            <button type="button" class="btn-browse-file" onclick="event.stopPropagation(); triggerAvatarFileInput();">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                เลือกรูปภาพจากเครื่อง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Preset Emoji & Color -->
+                <div class="avatar-modal-pane" id="avatar-pane-preset" style="display:none;">
+                    <p class="modal-instruction">เลือกไอคอนตัวแทนและชุดสีพื้นหลังสำหรับโปรไฟล์ของคุณ:</p>
+                    <div class="avatar-presets-grid" id="avatar-presets-grid">
+                        <button type="button" class="avatar-option" data-emoji="👨‍💼" onclick="chooseAvatarPreset('👨‍💼')">
+                            <span class="avatar-option-icon">👨‍💼</span>
+                            <span class="avatar-option-name">เจ้าหน้าที่ชาย</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="👩‍💼" onclick="chooseAvatarPreset('👩‍💼')">
+                            <span class="avatar-option-icon">👩‍💼</span>
+                            <span class="avatar-option-name">เจ้าหน้าที่หญิง</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="👨‍⚕️" onclick="chooseAvatarPreset('👨‍⚕️')">
+                            <span class="avatar-option-icon">👨‍⚕️</span>
+                            <span class="avatar-option-name">แพทย์ชาย</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="👩‍⚕️" onclick="chooseAvatarPreset('👩‍⚕️')">
+                            <span class="avatar-option-icon">👩‍⚕️</span>
+                            <span class="avatar-option-name">แพทย์หญิง</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="🧑‍⚕️" onclick="chooseAvatarPreset('🧑‍⚕️')">
+                            <span class="avatar-option-icon">🧑‍⚕️</span>
+                            <span class="avatar-option-name">พยาบาล</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="🏥" onclick="chooseAvatarPreset('🏥')">
+                            <span class="avatar-option-icon">🏥</span>
+                            <span class="avatar-option-name">โรงพยาบาล</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="🩺" onclick="chooseAvatarPreset('🩺')">
+                            <span class="avatar-option-icon">🩺</span>
+                            <span class="avatar-option-name">หูฟังแพทย์</span>
+                        </button>
+                        <button type="button" class="avatar-option" data-emoji="ธพ" onclick="chooseAvatarPreset('ธพ')">
+                            <span class="avatar-option-icon text-initial">ธพ</span>
+                            <span class="avatar-option-name">ตัวย่อชื่อ</span>
+                        </button>
+                    </div>
+
+                    <div class="avatar-bg-selector" style="margin-top:20px;">
+                        <label class="avatar-bg-label">เลือกชุดสีพื้นหลัง:</label>
+                        <div class="color-palette-options" id="color-palette-options">
+                            <button type="button" class="color-dot active" style="background:#006D6F;" onclick="chooseAvatarBg('#006D6F')" title="Teal Primary"></button>
+                            <button type="button" class="color-dot" style="background:#00574B;" onclick="chooseAvatarBg('#00574B')" title="Deep Teal"></button>
+                            <button type="button" class="color-dot" style="background:#0284C7;" onclick="chooseAvatarBg('#0284C7')" title="Sky Blue"></button>
+                            <button type="button" class="color-dot" style="background:#4F46E5;" onclick="chooseAvatarBg('#4F46E5')" title="Indigo"></button>
+                            <button type="button" class="color-dot" style="background:#7C3AED;" onclick="chooseAvatarBg('#7C3AED')" title="Purple"></button>
+                            <button type="button" class="color-dot" style="background:#059669;" onclick="chooseAvatarBg('#059669')" title="Emerald"></button>
+                            <button type="button" class="color-dot" style="background:#EA580C;" onclick="chooseAvatarBg('#EA580C')" title="Warm Orange"></button>
+                            <button type="button" class="color-dot" style="background:#334155;" onclick="chooseAvatarBg('#334155')" title="Slate Dark"></button>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-profile-primary" onclick="closeAvatarSelectorModal()">
-                    ตกลง
+                    เสร็จสิ้น
                 </button>
             </div>
         </div>

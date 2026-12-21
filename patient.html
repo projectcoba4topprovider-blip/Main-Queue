@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ระบบบริการคนไข้ & จองคิวนัดตรวจออนไลน์ | Smart Hospital Mobile</title>
+    <meta name="description" content="ระบบจองคิวนัดตรวจออนไลน์ ตรวจสอบคิวแบบ Real-time และประวัติการรักษา สำหรับผู้ป่วย">
+    
+    <!-- Design & Stylesheet -->
+    <link rel="stylesheet" href="patient.css">
+</head>
+<body>
+
+    <!-- Desktop Floating Switcher Bar -->
+    <div class="desktop-bar">
+        <button type="button" class="desktop-btn" onclick="toggleMobileFullscreen()" title="สลับโหมดเต็มจอ / หน้าจอมือถือ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>โหมดมือถือ / เต็มจอ</span>
+        </button>
+        <a href="index.html" class="desktop-btn" title="กลับไปหน้าระบบคิวโรงพยาบาล">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>ระบบคิวเจ้าหน้าที่ & Kiosk</span>
+        </a>
+        <a href="doctor.html" class="desktop-btn" title="ไปหน้าระบบห้องตรวจแพทย์">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            <span>ห้องตรวจแพทย์</span>
+        </a>
+    </div>
+
+    <!-- Main Mobile Shell Container -->
+    <div class="device-wrapper">
+        
+        <!-- ============ HEADER ============ -->
+        <header class="mobile-header">
+            <div class="header-top">
+                <div class="brand-info">
+                    <div class="brand-logo">🏥</div>
+                    <div class="brand-text">
+                        <h1>ศิริสุข เฮลท์แคร์</h1>
+                        <span>SMART PATIENT PORTAL</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-icon-header" onclick="openKioskSimulatorModal()" title="จำลองตู้ Kiosk สแกนเนอร์">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    </button>
+                    <button type="button" class="btn-icon-header" onclick="showAuthModal('login')" title="เปลี่ยนผู้ป่วย / บัญชี">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Patient Compact Banner -->
+            <div class="patient-compact-card">
+                <div class="patient-info-left">
+                    <div class="patient-avatar" id="header-patient-avatar">👨</div>
+                    <div class="patient-name-block">
+                        <span class="p-name" id="header-patient-name">กรุณาเข้าสู่ระบบ</span>
+                        <span class="p-hn" id="header-patient-hn">ตรวจสอบเลขบัตรประชาชน 13 หลัก</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-switch-user" onclick="showAuthModal('login')">สลับผู้ใช้</button>
+            </div>
+        </header>
+
+        <!-- ============ SCROLLABLE BODY ============ -->
+        <main class="mobile-body">
+
+            <!-- TAB 1: HOME / DASHBOARD -->
+            <section id="view-home" class="view-section active">
+                <div class="home-greeting">
+                    <h2>สวัสดี, <span id="home-greeting-name">คุณคนไข้</span> 👋</h2>
+                    <p>ยินดีต้อนรับสู่ระบบบริการคนไข้ออนไลน์และติดตามคิวสด</p>
+                </div>
+
+                <!-- Live Active Queue Banner (Highlighted when waiting) -->
+                <div class="live-queue-banner" id="home-live-queue-banner" style="display:none;" onclick="switchTab('live-queue')">
+                    <div class="live-banner-header">
+                        <span class="live-status-chip">
+                            <span class="pulse-dot"></span>
+                            <span>กำลังรอเรียกตรวจสด</span>
+                        </span>
+                        <span style="font-size:0.75rem;color:var(--primary-100);">แตะเพื่อดูสถานะ ➔</span>
+                    </div>
+                    <div class="live-queue-body">
+                        <div>
+                            <div class="queue-dept-name" id="home-live-q-dept">อายุรกรรม (รอเรียกเข้าห้องตรวจ)</div>
+                            <div class="queue-big-number" id="home-live-q-num">M-012</div>
+                        </div>
+                        <div class="queue-remaining-badge">
+                            <span class="num" id="home-live-q-remain">0</span>
+                            <span class="label">คิวก่อนหน้าคุณ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Grid -->
+                <div class="quick-action-grid">
+                    <div class="action-card" onclick="switchTab('booking')">
+                        <div class="action-icon icon-teal">📅</div>
+                        <div>
+                            <div class="action-title">จองคิวนัดตรวจ</div>
+                            <div class="action-desc">เลือกแผนก วันที่ และเวลานัด</div>
+                        </div>
+                    </div>
+                    <div class="action-card" onclick="switchTab('appointments')">
+                        <div class="action-icon icon-blue">📋</div>
+                        <div>
+                            <div class="action-title">นัดหมายของฉัน</div>
+                            <div class="action-desc">ดูรายการนัด & QR Code</div>
+                        </div>
+                    </div>
+                    <div class="action-card" onclick="switchTab('live-queue')">
+                        <div class="action-icon icon-purple">🎫</div>
+                        <div>
+                            <div class="action-title">ติดตามคิวสด</div>
+                            <div class="action-desc">Real-time คิว & เวลาโดยประมาณ</div>
+                        </div>
+                    </div>
+                    <div class="action-card" onclick="switchTab('history')">
+                        <div class="action-icon icon-gold">📂</div>
+                        <div>
+                            <div class="action-title">ประวัติการรักษา</div>
+                            <div class="action-desc">ผลตรวจวินิจฉัย & รายการยา</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointment Section -->
+                <div class="section-header-row">
+                    <h3 class="section-title">
+                        <span>📌</span> การนัดหมายเร็วๆ นี้
+                    </h3>
+                    <span class="section-link" onclick="switchTab('appointments')">ดูทั้งหมด</span>
+                </div>
+                <div id="home-upcoming-appt-container">
+                    <!-- Dynamic preview loaded via JS -->
+                </div>
+
+                <!-- Hospital Service Highlights -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px 16px;margin-top:10px;">
+                    <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;color:var(--text-main);">💡 คำแนะนำการเข้ารับบริการ</div>
+                    <div style="font-size:0.75rem;color:var(--text-secondary);line-height:1.5;">
+                        • นำ QR Code จากหน้า "นัดหมายของฉัน" ไปสแกนที่ตู้ Kiosk หน้าโรงพยาบาลเพื่อออกบัตรคิวอัตโนมัติ<br>
+                        • กรุณาเดินทางมาถึงก่อนเวลานัดหมาย 15 นาที เพื่อตรวจวัดสัญญาณชีพ
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: BOOKING APPOINTMENT (ระบบจองคิวนัดตรวจ) -->
+            <section id="view-booking" class="view-section">
+                <div style="margin-bottom:16px;">
+                    <h2 style="font-size:1.25rem;font-weight:700;">จองคิวนัดตรวจรักษา</h2>
+                    <p style="font-size:0.8rem;color:var(--text-secondary);">เลือกแผนก วันที่ และเวลาตรวจเพื่อรับ QR Code เช็คอิน</p>
+                </div>
+
+                <!-- Booking Step Form -->
+                <div id="booking-wizard-step-form">
+                    <!-- Step 1: แผนกรักษา -->
+                    <div class="wizard-card">
+                        <div class="form-label" style="font-size:0.9rem;display:flex;align-items:center;gap:6px;">
+                            <span style="background:var(--primary-700);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;">1</span>
+                            <span>เลือกแผนกการรักษา</span>
+                        </div>
+                        <div class="dept-select-grid" id="booking-dept-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: แพทย์ผู้ตรวจ -->
+                    <div class="wizard-card">
+                        <div class="form-label" style="font-size:0.9rem;display:flex;align-items:center;gap:6px;">
+                            <span style="background:var(--primary-700);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;">2</span>
+                            <span>เลือกแพทย์ผู้เชี่ยวชาญ</span>
+                        </div>
+                        <div class="doctor-select-list" id="booking-doctor-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3: วันที่ & เวลา -->
+                    <div class="wizard-card">
+                        <div class="form-label" style="font-size:0.9rem;display:flex;align-items:center;gap:6px;">
+                            <span style="background:var(--primary-700);color:white;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;">3</span>
+                            <span>เลือกวันที่และเวลานัดหมาย</span>
+                        </div>
+                        <div class="form-group" style="margin-top:10px;">
+                            <label class="form-label">วันที่ต้องการเข้ารับบริการ</label>
+                            <input type="date" class="form-input" id="booking-date-input" onchange="handleBookingDateChange(event)">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ช่วงเวลานัดตรวจ</label>
+                            <div class="timeslot-grid" id="booking-timeslot-grid">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ระบุอาการเบื้องต้นหรือเหตุผลการนัด (ถ้ามี)</label>
+                            <textarea class="form-textarea" id="booking-symptoms" rows="2" placeholder="เช่น ตรวจติดตามอาการ, มีอาการปวดศีรษะต่อเนื่อง 2 วัน..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn-primary" onclick="handleConfirmBooking()" style="margin-top:10px;">
+                            <span>ยืนยันการจองคิว & รับ QR Code ➔</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Booking Success Ticket Container -->
+                <div id="booking-result-success" style="display:none;">
+                    <!-- Dynamically injected ticket with QR Code -->
+                </div>
+            </section>
+
+            <!-- TAB 3: MY APPOINTMENTS (นัดหมายของฉัน) -->
+            <section id="view-appointments" class="view-section">
+                <div class="section-header-row" style="margin-bottom:14px;">
+                    <div>
+                        <h2 style="font-size:1.25rem;font-weight:700;">นัดหมายของฉัน</h2>
+                        <p style="font-size:0.78rem;color:var(--text-secondary);">รายการจองคิวตรวจและ QR Code ประจำตัว</p>
+                    </div>
+                    <button type="button" class="btn-primary btn-sm" onclick="switchTab('booking'); resetBookingWizard();" style="width:auto;">
+                        + จองนัดใหม่
+                    </button>
+                </div>
+
+                <div id="my-appointments-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- TAB 4: REAL-TIME LIVE QUEUE (คิวสดของฉัน) -->
+            <section id="view-live-queue" class="view-section">
+                <div style="margin-bottom:14px;">
+                    <h2 style="font-size:1.25rem;font-weight:700;">ติดตามสถานะคิวสด (Real-time)</h2>
+                    <p style="font-size:0.78rem;color:var(--text-secondary);">อัปเดตแบบสดเมื่อสแกน QR Code ที่ตู้ Kiosk สำเร็จ</p>
+                </div>
+
+                <div id="live-queue-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- TAB 5: MEDICAL HISTORY (ประวัติการรักษา) -->
+            <section id="view-history" class="view-section">
+                <div style="margin-bottom:14px;">
+                    <h2 style="font-size:1.25rem;font-weight:700;">ประวัติการรักษาพยาบาล</h2>
+                    <p style="font-size:0.78rem;color:var(--text-secondary);">บันทึกการตรวจ การวินิจฉัยโรค และรายการยาที่ได้รับ</p>
+                </div>
+
+                <div id="medical-history-list">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- TAB 6: PROFILE VIEW (ข้อมูลคนไข้) -->
+            <section id="view-profile" class="view-section">
+                <div style="margin-bottom:16px;">
+                    <h2 style="font-size:1.25rem;font-weight:700;">ข้อมูลผู้ป่วย</h2>
+                    <p style="font-size:0.78rem;color:var(--text-secondary);">ข้อมูลประจำตัวและสิทธิการรักษาพยาบาล</p>
+                </div>
+
+                <div class="wizard-card">
+                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border-subtle);">
+                        <div style="width:54px;height:54px;border-radius:50%;background:var(--primary-100);display:flex;align-items:center;justify-content:center;font-size:1.8rem;">
+                            👨
+                        </div>
+                        <div>
+                            <div style="font-size:1.05rem;font-weight:700;" id="profile-fullname">-</div>
+                            <div style="font-size:0.78rem;color:var(--primary-700);font-family:'Inter',sans-serif;font-weight:600;">เลข HN: <span id="profile-hn">-</span></div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr;gap:12px;font-size:0.84rem;">
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border-subtle);">
+                            <span style="color:var(--text-muted);">เลขประจำตัวประชาชน (13 หลัก):</span>
+                            <strong style="font-family:'Inter',monospace;" id="profile-cid">-</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border-subtle);">
+                            <span style="color:var(--text-muted);">เบอร์โทรศัพท์:</span>
+                            <strong id="profile-phone">-</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border-subtle);">
+                            <span style="color:var(--text-muted);">สิทธิการรักษา:</span>
+                            <strong style="color:var(--primary-800);" id="profile-rights">-</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border-subtle);">
+                            <span style="color:var(--text-muted);">กรุ๊ปเลือด:</span>
+                            <strong id="profile-blood">-</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border-subtle);">
+                            <span style="color:var(--text-muted);">ประวัติการแพ้ยา:</span>
+                            <strong style="color:var(--accent-red);" id="profile-allergy">-</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;">
+                            <span style="color:var(--text-muted);">โรคประจำตัว:</span>
+                            <strong id="profile-chronic">-</strong>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+                        <button type="button" class="btn-outline btn-sm" onclick="showAuthModal('login')">
+                            🔄 สลับบัญชีผู้ป่วย / เข้าสู่ระบบด้วยเลขบัตรอื่น
+                        </button>
+                        <button type="button" class="btn-outline btn-sm btn-danger-outline" onclick="logoutPatient()">
+                            🚪 ออกจากระบบ
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ============ BOTTOM NAVIGATION BAR ============ -->
+        <nav class="bottom-nav">
+            <button type="button" class="nav-item active" data-tab="home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>หน้าแรก</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="appointments">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>นัดหมาย</span>
+            </button>
+            <div class="nav-fab-wrap">
+                <button type="button" class="nav-fab-btn" onclick="switchTab('booking'); resetBookingWizard();" title="จองคิวนัดตรวจทันที">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+            </div>
+            <button type="button" class="nav-item" data-tab="live-queue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>คิวสด</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="history">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>ประวัติ</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ============ AUTH & REGISTRATION MODAL ============ -->
+    <div id="auth-modal-overlay" class="auth-overlay" style="display:none;">
+        <div class="auth-modal">
+            <div class="auth-header">
+                <div class="logo-badge">🪪</div>
+                <h2>เข้าสู่ระบบผู้ป่วยด้วยเลขบัตรประชาชน</h2>
+                <p>ระบบจะตรวจสอบเลขบัตร 13 หลัก หากยังไม่มี HN จะพาไปลงทะเบียนทันที</p>
+            </div>
+
+            <div class="auth-body">
+                <!-- STEP A: Check Citizen ID -->
+                <div id="auth-step-login">
+                    <div class="form-group">
+                        <label class="form-label">เลขประจำตัวประชาชน (13 หลัก)</label>
+                        <input type="tel" id="auth-citizen-id" class="form-input" placeholder="เช่น 1100500123456" maxlength="13" style="font-family:'Inter',monospace;font-size:1.05rem;letter-spacing:1.5px;">
+                        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">กรอกเลข 13 หลักเพื่อตรวจสอบ HN ในฐานข้อมูลโรงพยาบาล</div>
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="handleCheckCitizenId()">
+                        🔍 ตรวจสอบเลขบัตรประชาชน
+                    </button>
+
+                    <!-- Quick Preset Selectors for Easy Testing -->
+                    <div class="quick-patient-presets">
+                        <div class="preset-title">💡 หรือแตะเลือกคนไข้ตัวอย่างเพื่อทดสอบทันที:</div>
+                        <div class="preset-chip-list" id="preset-patients-container">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP B: Register New Patient (When ID not found) -->
+                <div id="auth-step-register" style="display:none;">
+                    <div style="background:var(--primary-50);border:1px solid var(--primary-200);border-radius:var(--radius-md);padding:10px 12px;margin-bottom:14px;font-size:0.78rem;color:var(--primary-900);">
+                        ℹ️ <strong>ไม่พบเลขบัตรในระบบ</strong> กรุณากรอกข้อมูลเพื่อลงทะเบียนสร้าง HN ใหม่
+                    </div>
+
+                    <form onsubmit="handleRegisterPatient(event)">
+                        <div class="form-group">
+                            <label class="form-label">เลขประจำตัวประชาชน (13 หลัก) *</label>
+                            <input type="text" id="reg-citizen-id" class="form-input" readonly style="background:#F1F5F9;">
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+                            <div class="form-group">
+                                <label class="form-label">คำนำหน้า</label>
+                                <select id="reg-title" class="form-select">
+                                    <option value="นาย">นาย</option>
+                                    <option value="นาง">นาง</option>
+                                    <option value="นางสาว">นางสาว</option>
+                                    <option value="ด.ช.">ด.ช.</option>
+                                    <option value="ด.ญ.">ด.ญ.</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ชื่อ *</label>
+                                <input type="text" id="reg-firstname" class="form-input" required placeholder="ชื่อจริง">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">นามสกุล *</label>
+                            <input type="text" id="reg-lastname" class="form-input" required placeholder="นามสกุล">
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                            <div class="form-group">
+                                <label class="form-label">วันเกิด</label>
+                                <input type="date" id="reg-birthdate" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">เพศ</label>
+                                <select id="reg-gender" class="form-select">
+                                    <option value="ชาย">ชาย</option>
+                                    <option value="หญิง">หญิง</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;">
+                            <div class="form-group">
+                                <label class="form-label">เบอร์โทรศัพท์ *</label>
+                                <input type="tel" id="reg-phone" class="form-input" required placeholder="08x-xxx-xxxx">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">กรุ๊ปเลือด</label>
+                                <select id="reg-blood" class="form-select">
+                                    <option value="O+">O+</option>
+                                    <option value="A+">A+</option>
+                                    <option value="B+">B+</option>
+                                    <option value="AB+">AB+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">สิทธิการรักษาพยาบาล</label>
+                            <select id="reg-rights" class="form-select">
+                                <option value="บัตรทอง (สปสช.)">บัตรทอง (สปสช.)</option>
+                                <option value="ประกันสังคม">ประกันสังคม</option>
+                                <option value="สิทธิข้าราชการ/เบิกจ่ายตรง">สิทธิข้าราชการ/เบิกจ่ายตรง</option>
+                                <option value="ชำระเงินเอง/ประกันสุขภาพ">ชำระเงินเอง/ประกันสุขภาพ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">ประวัติการแพ้ยา (ถ้ามี)</label>
+                            <input type="text" id="reg-allergies" class="form-input" placeholder="เช่น แพ้ยา Penicillin หรือ ไม่มี">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">โรคประจำตัว (ถ้ามี)</label>
+                            <input type="text" id="reg-chronic" class="form-input" placeholder="เช่น ความดัน, เบาหวาน หรือ ไม่มี">
+                        </div>
+
+                        <div style="display:flex;gap:8px;margin-top:14px;">
+                            <button type="submit" class="btn-primary">
+                                📝 สมัครและออกเลข HN ทันที
+                            </button>
+                            <button type="button" class="btn-outline" onclick="setAuthStep('login')">
+                                ย้อนกลับ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ QR CODE DETAILS MODAL ============ -->
+    <div id="qr-modal-overlay" class="auth-overlay" style="display:none;" onclick="closeQrModal()">
+        <div class="auth-modal" id="qr-modal-content" onclick="event.stopPropagation()">
+            <!-- Loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- ============ KIOSK SCANNER SIMULATION MODAL ============ -->
+    <div id="kiosk-modal-overlay" class="auth-overlay" style="display:none;" onclick="closeKioskSimulatorModal()">
+        <div class="auth-modal" onclick="event.stopPropagation()">
+            <div class="auth-header" style="background:linear-gradient(135deg, #1E293B 0%, #0F172A 100%);">
+                <div class="logo-badge" style="background:rgba(255,255,255,0.1);">🖥️</div>
+                <h2>เครื่องจำลองตู้ Kiosk ประจำโรงพยาบาล</h2>
+                <p>สแกน QR Code หรือกรอกรหัสการจองเพื่อออกบัตรคิวจริง</p>
+            </div>
+            <div class="kiosk-scanner-box">
+                <div class="scanner-viewfinder">
+                    <div class="scan-laser"></div>
+                    <div style="font-size:3rem;opacity:0.4;">📷</div>
+                </div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:12px;">
+                    กรอกรหัสการจองนัดหมาย (เช่น APT-6701, APT-6704)
+                </div>
+                <div class="form-group">
+                    <input type="text" id="kiosk-input-code" class="form-input" placeholder="กรอกรหัส เช่น APT-6701" style="text-align:center;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-primary" onclick="handleManualKioskCheckIn()">
+                        🎟️ พิมพ์บัตรคิวเข้าห้องตรวจ
+                    </button>
+                    <button type="button" class="btn-outline" onclick="closeKioskSimulatorModal()">
+                        ปิด
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="patient.js"></script>
+</body>
+</html>

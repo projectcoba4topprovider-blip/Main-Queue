@@ -1,0 +1,4192 @@
+/* ===================================================
+   SMART HOSPITAL MOBILE QUEUE APP - CSS STYLES
+   =================================================== */
+
+:root {
+    --primary-900: #1B4D3E;
+    --primary-800: #163E32;
+    --primary-700: #235F4D;
+    --primary-600: #2D7560;
+    --primary-500: #41967D;
+    --primary-400: #7BC1AC;
+    --primary-100: #EBF5F0;
+    --primary-50:  #F4F6F5;
+
+    --secondary-orange: #E0923C;
+    --secondary-orange-hover: #C87E2E;
+    --soft-warm-amber: #F9F2EA;
+
+    --color-bg-desktop: #111E1A;
+    --color-bg-mobile:  #F4F6F5;
+    --color-card:       #FFFFFF;
+    
+    --text-primary:   #2B3330;
+    --text-secondary: #586B64;
+    --text-muted:     #8A9D96;
+
+    --accent-blue:   #1565C0;
+    --accent-amber:  #E0923C;
+    --accent-green:  #1B4D3E;
+    --accent-rose:   #D32F2F;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    --shadow-soft: 0 4px 18px rgba(27, 77, 62, 0.08);
+    --shadow-card: 0 8px 26px rgba(27, 77, 62, 0.08);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.mobile-body {
+    font-family: 'Prompt', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--color-bg-desktop);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px 12px;
+    overflow-x: hidden;
+}
+
+/* ==============================================
+   DESKTOP SIMULATOR TOP CONTROLS
+   ============================================== */
+.desktop-view-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    color: #FFFFFF;
+}
+
+.view-control-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.view-toggle-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-view-toggle {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.75rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-view-toggle.active {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* ==============================================
+   SMARTPHONE FRAME / CONTAINER
+   ============================================== */
+.mobile-outer-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.smartphone-frame {
+    width: 100%;
+    max-width: 430px;
+    height: 880px;
+    background: var(--color-bg-mobile);
+    border-radius: 46px;
+    box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.65), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Full Width View mode */
+.smartphone-frame.full-width-mode {
+    max-width: 580px;
+    height: auto;
+    min-height: 94vh;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.smartphone-frame.full-width-mode .phone-notch-bar,
+.smartphone-frame.full-width-mode .phone-home-indicator {
+    display: none;
+}
+
+/* Notch Bar */
+.phone-notch-bar {
+    height: 28px;
+    background: var(--primary-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 100;
+}
+
+.phone-speaker {
+    width: 48px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.phone-camera {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+}
+
+.phone-home-indicator {
+    height: 18px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.phone-home-indicator::after {
+    content: '';
+    width: 130px;
+    height: 4px;
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+/* ==============================================
+   HEADER BAR (Mood Board Lush Primary Green + Warm Orange Curve)
+   ============================================== */
+.mobile-header {
+    background: linear-gradient(175deg, #1B4D3E 0%, #153E32 75%, #E0923C 100%);
+    color: #FFFFFF;
+    padding: 14px 18px 16px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(27, 77, 62, 0.28);
+    position: relative;
+    border-radius: 0 0 22px 22px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.hospital-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-badge-icon {
+    width: 38px;
+    height: 38px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    flex-shrink: 0;
+}
+
+.mobile-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.hospital-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+}
+
+.hospital-sub {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.header-scanner-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.header-scanner-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.05);
+}
+
+/* Mood Board Hero Block inside Header */
+.mb-header-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px 8px;
+    margin-top: 4px;
+}
+
+.mb-hero-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.mb-hero-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+}
+
+.mb-hero-sub {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.mb-hero-logo-badge {
+    width: 52px;
+    height: 52px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mb-hero-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.live-pulse-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #A7F3D0;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: #34D399;
+    border-radius: 50%;
+    animation: pulseDotAnim 1.6s infinite ease-in-out;
+}
+
+@keyframes pulseDotAnim {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.4); }
+}
+
+.header-datetime-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.85);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 8px;
+}
+
+.mobile-time-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.mobile-time {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+}
+
+/* ==============================================
+   MAIN SCROLL AREA
+   ============================================== */
+.mobile-main-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 24px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mobile-tab-view {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeInView 0.25s ease-out;
+}
+
+.mobile-tab-view.active {
+    display: flex;
+}
+
+@keyframes fadeInView {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================================
+   TAB 1: LIVE QUEUE TRACKER & E-TICKET
+   ============================================== */
+
+/* Search / Queue Selector Box */
+.queue-search-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #E2E8F0;
+}
+
+.search-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-track {
+    flex: 1;
+    padding: 9px 14px;
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.18s ease;
+}
+
+.input-track:focus {
+    border-color: var(--primary-600);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.15);
+}
+
+.btn-track-submit {
+    padding: 9px 18px;
+    background: var(--primary-700);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.btn-track-submit:hover {
+    background: var(--primary-800);
+}
+
+/* Quick Pick Chips */
+.quick-queue-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 10px;
+    padding-bottom: 2px;
+}
+
+.quick-chip {
+    padding: 4px 10px;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.quick-chip:hover, .quick-chip.active {
+    background: var(--primary-100);
+    border-color: var(--primary-500);
+    color: var(--primary-900);
+    font-weight: 600;
+}
+
+/* Virtual Digital e-Ticket */
+.virtual-ticket-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    position: relative;
+}
+
+.ticket-header-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.ticket-type-pill {
+    padding: 3px 10px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.ticket-dept-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary-800);
+}
+
+.dept-badge-svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.dept-tile-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-700);
+    margin-bottom: 6px;
+    border: 1px solid #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+.dept-tile.selected .dept-tile-icon-wrap {
+    background: var(--primary-600);
+    color: #FFFFFF;
+    border-color: var(--primary-600);
+    box-shadow: 0 4px 10px rgba(0, 137, 123, 0.25);
+}
+
+.traffic-icon-bubble {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--primary-50);
+    color: var(--primary-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.traffic-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+}
+.traffic-dot.normal { background: #10B981; }
+.traffic-dot.moderate { background: #F59E0B; }
+.traffic-dot.high { background: #EF4444; }
+
+.service-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.appt-dept-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--primary-700);
+}
+
+.ticket-main-info {
+    text-align: center;
+    padding: 22px 18px 18px;
+}
+
+.ticket-queue-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.ticket-queue-number {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--primary-700);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.ticket-patient-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.ticket-patient-hn {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* Punch Holes & Divider */
+.ticket-divider {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 24px;
+    margin: 4px 0;
+}
+
+.punch-hole {
+    width: 24px;
+    height: 24px;
+    background: var(--color-bg-mobile);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.punch-hole.left { left: -12px; }
+.punch-hole.right { right: -12px; }
+
+.dotted-line {
+    flex: 1;
+    border-top: 2px dashed #CBD5E1;
+    margin: 0 20px;
+}
+
+/* Ticket Status Section */
+.ticket-status-section {
+    padding: 10px 18px 16px;
+}
+
+.live-status-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #FEF3C7;
+    color: #92400E;
+    border-radius: 9999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.live-status-pill.examining {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.live-status-pill.done {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.status-indicator-dot {
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+    border-radius: 50%;
+    animation: pulseDotAnim 1.4s infinite ease-in-out;
+}
+
+.ticket-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.ticket-stat-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-box-title {
+    font-size: 0.66rem;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.stat-box-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.stat-box-val.highlight {
+    color: var(--accent-amber);
+}
+
+.stat-box-val.room-name {
+    color: var(--primary-700);
+    font-size: 0.88rem;
+}
+
+.stat-box-sub {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+/* Stepper Progress Bar */
+.ticket-stepper-wrap {
+    padding: 14px 16px;
+    background: #F8FAFC;
+    border-top: 1px solid #F1F5F9;
+}
+
+.stepper-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.stepper-timeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.step-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.step-label {
+    font-size: 0.64rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.step-item.completed .step-circle {
+    background: var(--accent-green);
+    color: #FFFFFF;
+}
+
+.step-item.completed .step-label {
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+.step-item.current .step-circle {
+    background: var(--primary-600);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px var(--primary-100);
+}
+
+.step-item.current .step-label {
+    color: var(--primary-900);
+    font-weight: 700;
+}
+
+.step-line {
+    flex: 1;
+    height: 3px;
+    background: #E2E8F0;
+    margin: 0 -4px 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.step-line.active {
+    background: var(--accent-green);
+}
+
+/* QR Code Section */
+.ticket-qr-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-top: 1px solid #F1F5F9;
+}
+
+.qr-box {
+    width: 62px;
+    height: 62px;
+    background: #FFFFFF;
+    padding: 4px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.qr-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.qr-desc {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.qr-desc strong {
+    font-size: 0.82rem;
+    color: var(--text-primary);
+}
+
+.qr-desc span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* Ticket Actions */
+.ticket-action-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+}
+
+.btn-ticket-sound {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background: var(--primary-100);
+    color: var(--primary-800);
+    border: 1px solid var(--primary-400);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-ticket-sound:hover {
+    background: var(--primary-600);
+    color: #FFFFFF;
+}
+
+.btn-ticket-refresh {
+    width: 40px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-ticket-refresh:hover {
+    background: #F1F5F9;
+    color: var(--text-primary);
+}
+
+/* Notice Box */
+.mobile-notice-box {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: var(--radius-md);
+}
+
+.notice-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.notice-content strong {
+    font-size: 0.8rem;
+    color: #1E3A8A;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.notice-content p {
+    font-size: 0.74rem;
+    color: #1E40AF;
+    line-height: 1.4;
+}
+
+/* ==============================================
+   TAB 2: BOOKING / NEW QUEUE
+   ============================================== */
+.booking-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #E2E8F0;
+}
+
+.booking-header {
+    margin-bottom: 16px;
+}
+
+.booking-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.booking-sub {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.booking-group {
+    margin-bottom: 18px;
+}
+
+.booking-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.booking-label .req {
+    color: var(--accent-rose);
+}
+
+/* Department Grid Tiles */
+.dept-tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.dept-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+    text-align: center;
+}
+
+.dept-tile:hover {
+    border-color: var(--primary-500);
+    background: #F0FDF4;
+}
+
+.dept-tile.selected {
+    background: var(--primary-50);
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 2px var(--primary-100);
+}
+
+.dept-tile-icon {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.dept-tile-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dept-tile-tag {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+/* Form Fields */
+.form-field {
+    margin-bottom: 10px;
+    flex: 1;
+}
+
+.form-field-row {
+    display: flex;
+    gap: 10px;
+}
+
+.field-title {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.field-input, .field-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--text-primary);
+    background: #FFFFFF;
+    outline: none;
+    transition: all 0.18s ease;
+}
+
+.field-input:focus, .field-textarea:focus {
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.15);
+}
+
+/* Service Type Radio Cards */
+.service-type-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.service-radio-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.service-radio-card.active {
+    border-color: var(--primary-600);
+    background: var(--primary-50);
+}
+
+.radio-card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.radio-card-content strong {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+}
+
+.radio-card-content span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.btn-confirm-booking {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-700);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 109, 111, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-confirm-booking:hover {
+    background: var(--primary-800);
+    transform: translateY(-1px);
+}
+
+/* ==============================================
+   TAB 3: APPOINTMENTS
+   ============================================== */
+.section-top-header {
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.section-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.mobile-appt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-appt-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.appt-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.appt-date-chip {
+    padding: 4px 10px;
+    background: #F0FDF4;
+    border: 1px solid #86EFAC;
+    color: #15803D;
+    border-radius: 9999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.appt-time-chip {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary-700);
+}
+
+.appt-patient-info strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+}
+
+.appt-patient-info span {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.appt-doctor-dept {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    background: #F8FAFC;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.appt-actions-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.btn-appt-checkin-mobile {
+    flex: 1;
+    padding: 8px;
+    background: var(--primary-600);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.btn-appt-checkin-mobile:hover {
+    background: var(--primary-700);
+}
+
+/* ==============================================
+   TAB 4: HOSPITAL DEPARTMENTS TRAFFIC
+   ============================================== */
+.dept-traffic-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.traffic-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.traffic-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.traffic-icon {
+    font-size: 1.5rem;
+}
+
+.traffic-name-group strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+
+.traffic-name-group span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.traffic-right {
+    text-align: right;
+}
+
+.traffic-pill {
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 2px;
+}
+
+.traffic-pill.normal {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.traffic-pill.moderate {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.traffic-pill.high {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.traffic-est {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.hosp-contact-box {
+    margin-top: 14px;
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-box-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-bottom: 1px solid #F1F5F9;
+    padding-bottom: 6px;
+}
+
+.contact-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ==============================================
+   BOTTOM NAVIGATION
+   ============================================== */
+.mobile-bottom-nav {
+    height: 64px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px 6px;
+    flex-shrink: 0;
+}
+
+.nav-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    padding: 6px 0;
+    outline: none;
+}
+
+.nav-tab.active {
+    color: var(--primary-700);
+}
+
+.nav-tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-tab-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+/* Mobile Toast */
+.mobile-toast {
+    position: fixed;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: rgba(15, 23, 42, 0.92);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    z-index: 999999;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.mobile-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Screens Adjustments */
+@media (max-width: 640px) {
+    body.mobile-body {
+        padding: 0;
+        background: var(--color-bg-mobile);
+    }
+    .desktop-view-controls {
+        display: none;
+    }
+    .smartphone-frame {
+        max-width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .phone-notch-bar {
+        display: none;
+    }
+}
+
+/* ===================================================
+   PATIENT HOME VIEW (MATCHING REFERENCE UI)
+   =================================================== */
+.smartphone-frame.home-tab-active .phone-notch-bar {
+    background: #F4F8F8;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.smartphone-frame.home-tab-active .phone-notch-bar .phone-speaker {
+    background: rgba(0, 77, 84, 0.2);
+}
+
+.smartphone-frame.home-tab-active .phone-notch-bar .phone-camera {
+    background: rgba(0, 77, 84, 0.25);
+}
+
+.smartphone-frame.home-tab-active .mobile-header {
+    display: none;
+}
+
+.patient-home-container {
+    padding: 16px 16px 24px;
+    background: #F4F8F8;
+    min-height: 100%;
+}
+
+/* Top Date Pill */
+.home-date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E8F5E9;
+    color: #166534;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.home-green-dot {
+    width: 7px;
+    height: 7px;
+    background: #10B981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+/* Greeting Block */
+.home-greeting-block {
+    margin-bottom: 16px;
+}
+
+.home-patient-name {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #004D54;
+    line-height: 1.25;
+    margin-bottom: 4px;
+}
+
+.home-patient-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+    line-height: 1.4;
+}
+
+/* Kiosk Pass Card (Main QR Card) */
+.kiosk-qr-pass-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid #E6ECEF;
+    box-shadow: 0 6px 20px rgba(0, 77, 84, 0.05);
+    margin-bottom: 20px;
+}
+
+.pass-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.pass-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E0F2FE;
+    color: #0284C7;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.pass-dot {
+    width: 6px;
+    height: 6px;
+    background: #0284C7;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.pass-sub-text {
+    font-size: 0.72rem;
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+/* Alert Notice Box */
+.pass-alert-box {
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pass-alert-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #E11D48;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.pass-alert-text {
+    flex: 1;
+}
+
+.pass-alert-title {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #BE123C;
+    line-height: 1.3;
+}
+
+.pass-alert-desc {
+    font-size: 0.72rem;
+    color: #9F1239;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+/* QR Code Section */
+.pass-qr-display-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 0 16px;
+}
+
+.pass-qr-white-box {
+    background: #FFFFFF;
+    border: 1px solid #E8ECEF;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pass-qr-svg {
+    display: block;
+    width: 175px;
+    height: 175px;
+}
+
+.pass-qr-subtext {
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: #64748B;
+    text-align: center;
+}
+
+/* Guide Banner */
+.pass-guide-banner {
+    background: #004D54;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pass-guide-banner:hover {
+    background: #003F45;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 77, 84, 0.25);
+}
+
+.guide-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guide-icon-pill {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.guide-text-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.guide-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.3;
+}
+
+.guide-desc {
+    font-size: 0.67rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 1px;
+}
+
+.guide-chevron {
+    color: #FFFFFF;
+    font-size: 1.35rem;
+    font-weight: 300;
+    opacity: 0.85;
+    line-height: 1;
+}
+
+/* Section Wrapper */
+.home-section-wrap {
+    margin-bottom: 20px;
+}
+
+.section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.home-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #004D54;
+    margin-bottom: 10px;
+}
+
+.section-header-row .home-section-title {
+    margin-bottom: 0;
+}
+
+.section-hint-text {
+    font-size: 0.72rem;
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+/* Next Appointment Card */
+.next-appt-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid #E8ECEF;
+    border-left: 4px solid #004D54;
+    padding: 14px 14px 12px 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.next-appt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.appt-status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ECFDF5;
+    color: #059669;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid #D1FAE5;
+}
+
+.appt-code-label {
+    font-size: 0.72rem;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.next-appt-doctor-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.next-appt-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid #E2E8F0;
+    flex-shrink: 0;
+}
+
+.next-appt-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.next-appt-dept {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #004D54;
+}
+
+.next-appt-building {
+    font-size: 0.75rem;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.next-appt-schedule-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.schedule-icon {
+    color: #0284C7;
+    flex-shrink: 0;
+}
+
+.next-appt-action-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-view-appt-details {
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    color: #0284C7;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.btn-view-appt-details:hover {
+    background: #E0F2FE;
+    color: #0369A1;
+}
+
+/* Quick Actions List */
+.quick-actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quick-action-item {
+    background: #FFFFFF;
+    border: 1px solid #EEF2F6;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+}
+
+.quick-action-item:hover {
+    transform: translateX(2px);
+    border-color: #CBD5E1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.quick-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 12px;
+}
+
+.quick-icon-wrap.teal-bg {
+    background: #E0F2F1;
+    color: #00897B;
+}
+
+.quick-icon-wrap.blue-bg {
+    background: #E0F2FE;
+    color: #0284C7;
+}
+
+.quick-icon-wrap.purple-bg {
+    background: #EDE9FE;
+    color: #7C3AED;
+}
+
+.quick-content-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.quick-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #004D54;
+    line-height: 1.3;
+}
+
+.quick-desc {
+    font-size: 0.7rem;
+    color: #94A3B8;
+    margin-top: 1px;
+}
+
+.quick-arrow {
+    font-size: 1.35rem;
+    color: #94A3B8;
+    font-weight: 300;
+    line-height: 1;
+}
+
+/* Support Pill Bar */
+.home-support-pill-bar {
+    background: #E0F7FA;
+    border: 1px solid #B2EBF2;
+    border-radius: 9999px;
+    padding: 6px 8px 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.support-left-bubble {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #004D54;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.support-text-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px;
+}
+
+.support-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #004D54;
+    line-height: 1.25;
+}
+
+.support-tel {
+    font-size: 0.67rem;
+    color: #006D6F;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.support-call-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #004D54;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.support-call-btn:hover {
+    background: #003F45;
+    transform: scale(1.05);
+}
+
+/* ===================================================
+   MOBILE MODAL OVERLAY & SHEETS
+   =================================================== */
+.mobile-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    transition: opacity 0.25s ease;
+}
+
+.mobile-modal-overlay.active {
+    display: flex;
+}
+
+.mobile-modal-sheet {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 24px 24px 0 0;
+    padding: 16px 20px 28px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideUpModal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+@keyframes slideUpModal {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.modal-drag-handle {
+    width: 36px;
+    height: 4px;
+    background: #CBD5E1;
+    border-radius: 9999px;
+    margin: 0 auto 12px;
+}
+
+.modal-sheet-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 14px;
+}
+
+.modal-icon-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-icon-badge.teal {
+    background: #E0F2F1;
+    color: #004D54;
+}
+
+.modal-icon-badge.blue {
+    background: #E0F2FE;
+    color: #0284C7;
+}
+
+.modal-icon-badge.purple {
+    background: #EDE9FE;
+    color: #7C3AED;
+}
+
+.modal-sheet-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.3;
+}
+
+.modal-sheet-sub {
+    font-size: 0.72rem;
+    color: #64748B;
+    margin-top: 1px;
+}
+
+.modal-close-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #F1F5F9;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: #64748B;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-btn:hover {
+    background: #E2E8F0;
+    color: #1E293B;
+}
+
+.modal-sheet-body {
+    padding-top: 6px;
+}
+
+/* Guide Steps */
+.guide-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.guide-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #004D54;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-text strong {
+    display: block;
+    font-size: 0.82rem;
+    color: #0F172A;
+}
+
+.step-text p {
+    font-size: 0.73rem;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.btn-modal-primary {
+    width: 100%;
+    background: #004D54;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-modal-primary:hover {
+    background: #003F45;
+}
+
+/* Appt detail summary card */
+.appt-detail-summary-card {
+    background: #F8FAFC;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    gap: 8px;
+}
+
+.detail-label {
+    color: #64748B;
+}
+
+.detail-val {
+    color: #0F172A;
+    text-align: right;
+}
+
+.appt-notice-box {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.notice-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #92400E;
+    margin-bottom: 6px;
+}
+
+.notice-list {
+    padding-left: 18px;
+    font-size: 0.72rem;
+    color: #78350F;
+    line-height: 1.5;
+}
+
+/* Hospital map styles */
+.hospital-map-graphic {
+    margin-bottom: 16px;
+}
+
+.map-building-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px;
+    background: #F8FAFC;
+}
+
+.bldg-badge {
+    display: inline-block;
+    background: #E0F2FE;
+    color: #0284C7;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    margin-bottom: 6px;
+}
+
+.map-building-card h4 {
+    font-size: 0.95rem;
+    color: #004D54;
+    margin-bottom: 10px;
+}
+
+.floor-directory {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.floor-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+}
+
+.floor-row.active-floor {
+    border-color: #004D54;
+    background: #F0FDF4;
+}
+
+.floor-badge {
+    background: #004D54;
+    color: #FFFFFF;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.floor-note {
+    display: block;
+    color: #64748B;
+    font-size: 0.68rem;
+    margin-top: 1px;
+}
+
+/* Medical Records */
+.records-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.records-date {
+    font-size: 0.74rem;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.records-status-pill {
+    background: #DCFCE7;
+    color: #166534;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.records-dept {
+    font-size: 0.8rem;
+    color: #004D54;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.records-diagnosis {
+    font-size: 0.76rem;
+    color: #334155;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+.rx-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 4px;
+}
+
+.rx-list {
+    padding-left: 18px;
+    font-size: 0.72rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* ===================================================
+   NEW APPOINTMENT BOOKING SCREEN (MATCHING USER SCREENSHOT)
+   =================================================== */
+.smartphone-frame.booking-tab-active .phone-notch-bar {
+    background: #F4F8F8;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.smartphone-frame.booking-tab-active .phone-notch-bar .phone-speaker {
+    background: #D1D5DB;
+}
+
+.smartphone-frame.booking-tab-active .phone-notch-bar .phone-camera {
+    background: #9CA3AF;
+}
+
+.smartphone-frame.booking-tab-active .mobile-header {
+    display: none;
+}
+
+/* Top Navigation Bar (Hidden per user request) */
+.booking-top-nav-bar {
+    display: none !important;
+}
+
+.nav-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-booking-menu {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.booking-screen-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.2px;
+}
+
+.btn-booking-bell {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #F59E0B;
+    border: none;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    transition: transform 0.2s ease;
+}
+
+.btn-booking-bell:hover {
+    transform: scale(1.06);
+}
+
+/* Form Container */
+.booking-form-page {
+    padding: 16px 16px 24px;
+    background: #F4F8F8;
+    min-height: calc(100% - 60px);
+}
+
+.booking-step-block {
+    margin-bottom: 18px;
+}
+
+.step-label-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.step-label-row.no-badge {
+    gap: 0;
+}
+
+.step-num-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0284C7;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-title-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.2px;
+}
+
+/* Styled Input Wrappers */
+.step-input-wrapper {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step-input-wrapper:focus-within {
+    border-color: #004D54;
+    box-shadow: 0 0 0 3px rgba(0, 77, 84, 0.1);
+}
+
+.step-select-field {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    padding: 12px 38px 12px 14px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    color: #1E293B;
+    outline: none;
+    cursor: pointer;
+}
+
+.step-select-field:invalid,
+.step-select-field option[disabled] {
+    color: #94A3B8;
+}
+
+.step-date-display-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 38px 12px 14px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    color: #1E293B;
+    outline: none;
+    cursor: pointer;
+}
+
+.step-date-display-field::placeholder {
+    color: #94A3B8;
+}
+
+.hidden-native-date {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.input-right-icon {
+    position: absolute;
+    right: 14px;
+    color: #64748B;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-btn {
+    pointer-events: auto;
+    cursor: pointer;
+    color: #0F172A;
+}
+
+/* Time Grid (3 Columns matching image) */
+.booking-time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.time-chip {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #004D54;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.time-chip:hover {
+    border-color: #004D54;
+}
+
+.time-chip.active {
+    background: #004D54;
+    color: #FFFFFF;
+    border-color: #004D54;
+    box-shadow: 0 4px 12px rgba(0, 77, 84, 0.22);
+}
+
+/* Textarea */
+.step-textarea-wrapper {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+}
+
+.step-textarea-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    color: #1E293B;
+    resize: none;
+    outline: none;
+    line-height: 1.4;
+}
+
+.step-textarea-field::placeholder {
+    color: #94A3B8;
+}
+
+.step-textarea-field:focus {
+    border-color: #004D54;
+}
+
+/* Submit Button & Disclaimer */
+.booking-submit-wrapper {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-submit-appointment {
+    width: 100%;
+    background: #004D54;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 77, 84, 0.25);
+    transition: all 0.2s ease;
+}
+
+.btn-submit-appointment:hover {
+    background: #003F45;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 77, 84, 0.32);
+}
+
+.btn-submit-appointment:active {
+    transform: translateY(1px);
+}
+
+.booking-cancel-policy-note {
+    font-size: 0.72rem;
+    color: #64748B;
+    text-align: center;
+    line-height: 1.4;
+    padding: 0 8px;
+}
+
+/* ===================================================
+   APPOINTMENT HISTORY SCREEN (MATCHING USER SCREENSHOT)
+   =================================================== */
+.smartphone-frame.history-tab-active .phone-notch-bar {
+    background: #F4F8F8;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.smartphone-frame.history-tab-active .phone-notch-bar .phone-speaker {
+    background: rgba(0, 77, 84, 0.2);
+}
+
+.smartphone-frame.history-tab-active .phone-notch-bar .phone-camera {
+    background: rgba(0, 77, 84, 0.25);
+}
+
+.smartphone-frame.history-tab-active .mobile-header {
+    display: none;
+}
+
+/* History Page Content */
+.history-content-page {
+    padding: 6px 0 28px;
+    background: transparent;
+}
+
+/* History Page Header */
+.history-page-header {
+    margin-bottom: 14px;
+    padding-top: 4px;
+}
+
+.history-page-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #004D54;
+    letter-spacing: -0.3px;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.history-page-sub {
+    font-size: 0.78rem;
+    color: #64748B;
+    margin-top: 3px;
+    margin-bottom: 0;
+}
+
+/* History Search Box */
+.history-search-box {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    margin-bottom: 12px;
+}
+
+.history-search-box .search-icon-svg {
+    color: #94A3B8;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.history-search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 11px 0;
+    font-size: 0.86rem;
+    font-family: inherit;
+    color: #0F172A;
+}
+
+.history-search-input::placeholder {
+    color: #94A3B8;
+}
+
+/* Filter Chips Row */
+.history-filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.history-filter-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-chip {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 9999px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.filter-chip:hover {
+    border-color: #CBD5E1;
+}
+
+.filter-chip.active {
+    background: #004D54;
+    border-color: #004D54;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 77, 84, 0.22);
+}
+
+/* History Cards List */
+.history-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* History Record Card */
+.history-record-card {
+    background: #FFFFFF;
+    border: 1px solid #E8ECEF;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.history-record-card:hover {
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+.record-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.record-date-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.record-cal-icon {
+    color: #004D54;
+    flex-shrink: 0;
+}
+
+.record-date-text {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #004D54;
+    letter-spacing: -0.2px;
+}
+
+.record-latest-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #DCFCE7;
+    color: #047857;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    border: 1px solid #BBF7D0;
+    white-space: nowrap;
+}
+
+.tag-green-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+}
+
+/* Time & Queue Bar */
+.record-time-queue-bar {
+    background: #EEF3F9;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin: 12px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.record-time-queue-bar .time-part {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #004D54;
+}
+
+.record-time-queue-bar .time-part svg {
+    color: #004D54;
+}
+
+.record-time-queue-bar .queue-part {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+/* Doctor & Department Info */
+.record-doctor-dept {
+    margin-bottom: 12px;
+}
+
+.record-doc-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #004D54;
+    line-height: 1.35;
+}
+
+.record-dept-name {
+    font-size: 0.8rem;
+    color: #006D6F;
+    margin-top: 3px;
+    line-height: 1.3;
+}
+
+/* Detail Button */
+.btn-record-details {
+    width: 100%;
+    background: #E6F4F1;
+    border: 1px solid rgba(0, 77, 84, 0.08);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #004D54;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-record-details:hover {
+    background: #D5EDE8;
+    color: #00363B;
+}
+
+.btn-record-details:active {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   APPOINTMENT TICKET & QR UI (MATCHING USER SCREENSHOT)
+   ========================================================= */
+
+/* Hide top hospital banner when on appointments tab so ticket sits at top */
+.smartphone-frame.appointments-tab-active .mobile-header {
+    display: none;
+}
+
+.mobile-appointments-view-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 0 28px;
+    animation: fadeInView 0.25s ease-out;
+}
+
+/* CARD 1: E-Ticket / Appointment Pre-queue Voucher Card */
+.appt-ticket-card {
+    background: #FFFFFF;
+    border: 1.5px solid #2DD4BF;
+    border-radius: 22px;
+    padding: 18px 18px 20px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.07);
+    overflow: visible;
+}
+
+/* Top Section: Date, Time, Location */
+.ticket-top-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.ticket-cal-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid #2DD4BF;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0F766E;
+    background: #F0FDFA;
+    flex-shrink: 0;
+}
+
+.ticket-info-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.ticket-date-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ticket-date-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1E293B;
+    letter-spacing: -0.2px;
+}
+
+.ticket-days-badge {
+    background: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.ticket-time-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #64748B;
+    margin-bottom: 6px;
+}
+
+.ticket-time-row strong {
+    color: #1E293B;
+    font-weight: 700;
+}
+
+.ticket-location-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #64748B;
+    line-height: 1.35;
+    padding-top: 2px;
+}
+
+.ticket-location-row svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #94A3B8;
+}
+
+/* Coupon Perforation with Half-Circle Cutouts */
+.ticket-perforation-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 16px -18px 16px -18px;
+    height: 26px;
+}
+
+.ticket-perforation-divider .ticket-dash-line {
+    width: 100%;
+    border-top: 1.5px dashed #CBD5E1;
+    margin: 0 18px;
+}
+
+.ticket-perforation-divider .ticket-notch {
+    position: absolute;
+    width: 14px;
+    height: 24px;
+    background: var(--color-bg-mobile, #F4F7F9);
+    border: 1.5px solid #2DD4BF;
+    top: 1px;
+    z-index: 2;
+}
+
+.ticket-perforation-divider .notch-left {
+    left: -1.5px;
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+}
+
+.ticket-perforation-divider .notch-right {
+    right: -1.5px;
+    border-right: none;
+    border-radius: 14px 0 0 14px;
+}
+
+/* Bottom Section: Pre-queue, QR Code, Zoom Button */
+.ticket-prequeue-header {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #1E293B;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.ticket-prequeue-code {
+    color: #00564C;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+}
+
+.ticket-qr-center-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Corner Brackets / Viewfinder Frame around QR */
+.qr-viewfinder-frame {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    margin: 4px auto 12px;
+}
+
+.qr-corner-bracket {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: #94A3B8;
+    border-style: solid;
+}
+
+.bracket-tl {
+    top: 0;
+    left: 0;
+    border-width: 2.5px 0 0 2.5px;
+    border-top-left-radius: 6px;
+}
+
+.bracket-tr {
+    top: 0;
+    right: 0;
+    border-width: 2.5px 2.5px 0 0;
+    border-top-right-radius: 6px;
+}
+
+.bracket-bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2.5px 2.5px;
+    border-bottom-left-radius: 6px;
+}
+
+.bracket-br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2.5px 2.5px 0;
+    border-bottom-right-radius: 6px;
+}
+
+.qr-code-img-wrap {
+    width: 170px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+}
+
+.qr-code-img-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.ticket-kiosk-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #64748B;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.ticket-kiosk-hint svg {
+    color: #64748B;
+    flex-shrink: 0;
+}
+
+/* Deep Emerald / Dark Teal Tap to Zoom Button */
+.btn-zoom-qr {
+    width: 100%;
+    background: #00564C;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.92rem;
+    font-family: inherit;
+    border-radius: 12px;
+    padding: 13px 18px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 86, 76, 0.22);
+}
+
+.btn-zoom-qr:hover {
+    background: #00433B;
+    transform: translateY(-1px);
+}
+
+.btn-zoom-qr:active {
+    transform: translateY(0);
+}
+
+/* CARD 2: Pre-examination Guidelines Card */
+.appt-guidelines-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    padding: 18px 18px 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.guidelines-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.guidelines-icon-box {
+    background: #FEF3C7;
+    color: #D97706;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.guidelines-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.guidelines-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 0;
+}
+
+.guideline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.guideline-check-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #E0F2FE;
+    color: #0284C7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.guideline-text strong {
+    color: #1E293B;
+}
+
+/* TWO ACTION BUTTONS (DIRECTLY UNDER TICKET CARD) */
+.appt-ticket-action-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.btn-ticket-cancel {
+    flex: 1;
+    background: #E53935;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.22);
+}
+
+.btn-ticket-cancel:hover {
+    background: #D32F2F;
+    transform: translateY(-1px);
+}
+
+.btn-ticket-cancel:active {
+    transform: translateY(0);
+}
+
+.btn-ticket-reschedule {
+    flex: 1;
+    background: #FFFFFF;
+    color: #0D9488;
+    border: 1.5px solid #2DD4BF;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
+}
+
+.btn-ticket-reschedule:hover {
+    background: #F0FDFA;
+    border-color: #0D9488;
+    transform: translateY(-1px);
+}
+
+.btn-ticket-reschedule:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   CONVENIENCE SERVICES SECTION (บริการอำนวยความสะดวก)
+   ========================================================= */
+.appt-services-section {
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.appt-services-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+}
+
+.appt-services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.appt-service-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.appt-service-card:hover {
+    transform: translateY(-1px);
+    border-color: #CBD5E1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.appt-service-card:active {
+    transform: translateY(0);
+}
+
+.service-card-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.service-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.service-icon-box.green-tint {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.service-icon-box.blue-tint {
+    background: #E0F2FE;
+    color: #0284C7;
+}
+
+.service-icon-box.teal-tint {
+    background: #E0F2F1;
+    color: #00897B;
+}
+
+.service-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.service-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.service-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.3;
+}
+
+.service-pill-badge {
+    background: #E0F2FE;
+    color: #0369A1;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+
+.service-desc {
+    font-size: 0.76rem;
+    color: #64748B;
+    line-height: 1.35;
+}
+
+.service-chevron {
+    color: #94A3B8;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Subtle workflow button to test completing appointment */
+.appt-dev-complete-row {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.btn-appt-finish-subtle {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-size: 0.72rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 6px;
+    transition: color 0.2s ease;
+}
+
+.btn-appt-finish-subtle:hover {
+    color: #0284C7;
+}
+
+/* RESCHEDULE MODAL STYLES */
+.reschedule-current-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.reschedule-label {
+    font-size: 0.75rem;
+    color: #64748B;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.reschedule-val {
+    font-size: 0.88rem;
+    color: #00564C;
+    font-weight: 700;
+}
+
+/* =========================================================
+   COMPLETED / REBOOKING STATE (WHEN NO ACTIVE APPOINTMENT)
+   ========================================================= */
+.appt-no-active-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 10px 0 24px;
+}
+
+.appt-completed-banner-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1.5px solid #CBD5E1;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.completed-banner-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ECFDF5;
+    color: #059669;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 14px;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+}
+
+.completed-banner-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 6px;
+}
+
+.completed-banner-desc {
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.btn-start-rebooking {
+    width: 100%;
+    background: #00564C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 86, 76, 0.25);
+}
+
+.btn-start-rebooking:hover {
+    background: #00433B;
+    transform: translateY(-1px);
+}
+
+/* History preview card under no-active appointment */
+.appt-past-history-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    padding: 16px;
+}
+
+.past-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.past-history-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.past-history-badge {
+    font-size: 0.72rem;
+    color: #64748B;
+}
+
+.past-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border-radius: 10px;
+    border: 1px solid #F1F5F9;
+}
+
+.past-item-info strong {
+    font-size: 0.82rem;
+    color: #1E293B;
+    display: block;
+}
+
+.past-item-info span {
+    font-size: 0.75rem;
+    color: #64748B;
+}
+
+.past-item-status {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #059669;
+    background: #ECFDF5;
+    padding: 3px 8px;
+    border-radius: 9999px;
+}
+
+/* =========================================================
+   BOOKING TAB ACTIVE LIMITATION BANNER
+   ========================================================= */
+.booking-active-lock-banner {
+    background: #FFFBEB;
+    border: 1.5px solid #FCD34D;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+}
+
+.lock-banner-header {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.lock-banner-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.lock-banner-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #92400E;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.lock-banner-desc {
+    font-size: 0.78rem;
+    color: #B45309;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.lock-banner-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-lock-view-ticket {
+    flex: 1;
+    min-width: 150px;
+    background: #00564C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-lock-finish-appt {
+    background: #FFFFFF;
+    color: #0284C7;
+    border: 1px solid #BAE6FD;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+/* =========================================================
+   ZOOMED QR CODE MODAL
+   ========================================================= */
+.qr-zoom-modal-sheet {
+    max-height: 92vh;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+}
+
+.qr-zoom-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 16px 24px;
+}
+
+.qr-zoom-card {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #2DD4BF;
+    border-radius: 22px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(0, 77, 84, 0.1);
+    margin-bottom: 14px;
+}
+
+.qr-zoom-prequeue-pill {
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
+    border-radius: 9999px;
+    padding: 4px 16px;
+    font-size: 0.84rem;
+    color: #0F766E;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.qr-zoom-prequeue-pill strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #00564C;
+}
+
+.qr-zoom-svg-container {
+    width: 230px;
+    height: 230px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 14px;
+}
+
+.qr-zoom-svg-container svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.qr-zoom-details {
+    width: 100%;
+    border-top: 1px dashed #E2E8F0;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+}
+
+.zoom-detail-item {
+    font-size: 0.8rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.qr-zoom-hint-box {
+    width: 100%;
+    background: #F0FDF4;
+    border: 1px solid #DCFCE7;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.qr-zoom-hint-box .hint-icon {
+    font-size: 1.1rem;
+}
+
+.qr-zoom-hint-box .hint-text {
+    font-size: 0.76rem;
+    color: #166534;
+    line-height: 1.4;
+}
+
+.qr-zoom-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-zoom-scan-sim {
+    width: 100%;
+    background: #00564C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 86, 76, 0.25);
+}
+
+.btn-modal-close-subtle {
+    width: 100%;
+    background: transparent;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =========================================================
+   MY QUEUE / DIGITAL E-TICKET (TAB 1) - EXACT IMAGE REPLICA
+   ========================================================= */
+
+.smartphone-frame.my-queue-tab-active .mobile-header {
+    display: none !important;
+}
+
+.mobile-header {
+    display: none !important;
+}
+
+/* Card Container */
+.eticket-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid #E2E8E4;
+    box-shadow: 0 4px 20px rgba(27, 77, 62, 0.08);
+    overflow: visible;
+    position: relative;
+    padding: 18px 16px;
+    margin-bottom: 16px;
+}
+
+/* Mood Board Ticket Header & Subtitle */
+.mb-ticket-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.mb-ticket-tag-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mb-ticket-badge {
+    background: #1B4D3E;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    letter-spacing: 0.2px;
+}
+
+.mb-ticket-title-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.mb-ticket-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #1B4D3E;
+    line-height: 1.2;
+}
+
+.mb-ticket-sub {
+    font-size: 0.74rem;
+    color: #586B64;
+    font-weight: 500;
+}
+
+.btn-ticket-info-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #CBD5CF;
+    background: #F4F6F5;
+    color: #586B64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-ticket-info-circle:hover {
+    background: #EBF5F0;
+    color: #1B4D3E;
+    border-color: #1B4D3E;
+}
+
+/* Mood Board CI Pills Row */
+.mb-ticket-pills-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.mb-ci-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.mb-ci-pill.pill-green {
+    background: #EBF5F0;
+    color: #1E5E48;
+    border: 1px solid #D1E5DC;
+}
+
+.mb-ci-pill.pill-orange {
+    background: #F9F2EA;
+    color: #E68842;
+    border: 1px solid #EEDCCE;
+}
+
+/* 1. Status Banner Pill */
+.eticket-status-banner {
+    background: #EBF5F0;
+    color: #1B4D3E;
+    border: 1px solid #D1E5DC;
+    border-radius: 14px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    margin-bottom: 18px;
+}
+
+/* 2. Queue & Patient Info */
+.eticket-info-section {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.eticket-queue-label {
+    font-size: 0.88rem;
+    color: #586B64;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.eticket-queue-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #1B4D3E;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    font-family: inherit;
+}
+
+.eticket-patient-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2B3330;
+    margin-bottom: 4px;
+}
+
+.eticket-patient-hn {
+    font-size: 0.85rem;
+    color: #8A9D96;
+    font-weight: 500;
+}
+
+/* 3. Perforation Divider with Half-Circle Cutouts (Mood Board Dashed Line) */
+.eticket-perforation-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 18px -16px 20px -16px;
+    height: 24px;
+}
+
+.eticket-perforation-divider .eticket-dash-line {
+    width: 100%;
+    border-top: 2px dashed #E0923C;
+    margin: 0 16px;
+}
+
+.eticket-perforation-divider .eticket-notch {
+    position: absolute;
+    width: 14px;
+    height: 22px;
+    background: #F4F6F5;
+    border: 1px solid #E2E8E4;
+    top: 1px;
+    z-index: 2;
+}
+
+.eticket-perforation-divider .notch-left {
+    left: -1px;
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+}
+
+.eticket-perforation-divider .notch-right {
+    right: -1px;
+    border-right: none;
+    border-radius: 14px 0 0 14px;
+}
+
+/* 4. Three Metric Summary Boxes */
+.eticket-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.eticket-stat-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8E4;
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+}
+
+.eticket-stat-title {
+    font-size: 0.74rem;
+    color: #586B64;
+    font-weight: 500;
+}
+
+.eticket-stat-val {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2B3330;
+    line-height: 1.2;
+}
+
+.eticket-stat-val.val-ahead {
+    color: #E0923C;
+}
+
+.eticket-stat-val.val-time {
+    color: #2B3330;
+}
+
+.eticket-stat-val.val-room {
+    color: #1B4D3E;
+    font-size: 0.98rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.eticket-stat-sub {
+    font-size: 0.72rem;
+    color: #8A9D96;
+}
+
+/* 5. Service Stepper (ลำดับขั้นตอนการรับบริการ:) */
+.eticket-stepper-section {
+    border-top: 1px solid #F1F5F9;
+    padding-top: 16px;
+}
+
+.eticket-stepper-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #2B3330;
+    margin-bottom: 14px;
+}
+
+.eticket-stepper-timeline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+
+.eticket-step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    width: 52px;
+}
+
+.eticket-step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #EEF2F6;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.eticket-step-item.active .eticket-step-circle {
+    background: #1B4D3E;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(27, 77, 62, 0.35);
+}
+
+.eticket-step-label {
+    font-size: 0.68rem;
+    color: #586B64;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+/* Big Mood Board Orange CTA Button: สแกนคิว */
+.mb-scan-action-wrap {
+    margin: 4px 0 24px;
+    width: 100%;
+}
+
+.btn-mb-scan-queue {
+    width: 100%;
+    height: 52px;
+    background: #E0923C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(224, 146, 60, 0.35);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-mb-scan-queue:hover {
+    background: #C87E2E;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(224, 146, 60, 0.45);
+}
+
+.btn-mb-scan-queue:active {
+    transform: translateY(0);
+}
+
+.eticket-step-item.active .eticket-step-label {
+    color: #1B4D3E;
+    font-weight: 700;
+}
+
+.eticket-step-line {
+    flex: 1;
+    height: 2.5px;
+    background: #E2E8F0;
+    margin-top: 13px;
+}
+
+.eticket-step-line.active {
+    background: linear-gradient(90deg, #1B4D3E 0%, #E0923C 100%);
+}
+
+/* Convenience section margin adjustments */
+.myqueue-services-section {
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+
+
+

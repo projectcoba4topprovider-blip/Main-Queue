@@ -44,11 +44,26 @@ function getDeptBadge(dept) {
 const soundManager = {
     enabled: true,
     audioCtx: null,
+    volume: 0.85,
+    speechRate: 1.0,
+    chimeType: 'hospital',
+    announceName: true,
+    repeatCount: 1,
 
     init() {
-        const saved = localStorage.getItem('queueSoundEnabled');
-        if (saved !== null) {
-            this.enabled = saved === 'true';
+        const settings = typeof getSystemSettings === 'function' ? getSystemSettings() : null;
+        if (settings) {
+            this.enabled = settings.soundEnabled !== undefined ? settings.soundEnabled : true;
+            this.volume = (settings.soundVolume || 85) / 100;
+            this.speechRate = parseFloat(settings.speechRate) || 1.0;
+            this.chimeType = settings.chimeType || 'hospital';
+            this.announceName = settings.voiceAnnounceName !== undefined ? settings.voiceAnnounceName : true;
+            this.repeatCount = parseInt(settings.repeatCount, 10) || 1;
+        } else {
+            const saved = localStorage.getItem('queueSoundEnabled');
+            if (saved !== null) {
+                this.enabled = saved === 'true';
+            }
         }
         this.updateUI();
     },
@@ -66,17 +81,20 @@ const soundManager = {
         return this.audioCtx;
     },
 
-    // Play hospital announcement bell chime (Ding-Dong Melodic Chime)
-    playChime(isUrgent = false) {
+    // Play hospital announcement bell chime (Ding-Dong Melodic Chime / Urgent / Classic)
+    playChime(isUrgent = false, forcedTone = null) {
         if (!this.enabled) return Promise.resolve();
 
         const ctx = this.getAudioContext();
         if (!ctx) return Promise.resolve();
 
+        const tone = forcedTone || (isUrgent ? 'urgent' : this.chimeType);
+        const vol = this.volume || 0.85;
+
         return new Promise((resolve) => {
             const now = ctx.currentTime;
 
-            if (isUrgent) {
+            if (tone === 'urgent') {
                 // Urgent alert: 3 brisk alert chimes (G5 -> C6 -> E6)
                 const notes = [783.99, 1046.50, 1318.51];
                 notes.forEach((freq, idx) => {
@@ -87,7 +105,7 @@ const soundManager = {
                     osc.frequency.setValueAtTime(freq, now + idx * 0.14);
 
                     gain.gain.setValueAtTime(0, now + idx * 0.14);
-                    gain.gain.linearRampToValueAtTime(0.35, now + idx * 0.14 + 0.02);
+                    gain.gain.linearRampToValueAtTime(0.35 * vol, now + idx * 0.14 + 0.02);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
 
                     osc.connect(gain);
@@ -98,14 +116,41 @@ const soundManager = {
                 });
 
                 setTimeout(resolve, 550);
+            } else if (tone === 'classic') {
+                // Soft 2-tone chime (F5: 698.46 Hz -> C5: 523.25 Hz)
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(698.46, now);
+                gain1.gain.setValueAtTime(0, now);
+                gain1.gain.linearRampToValueAtTime(0.32 * vol, now + 0.04);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.9);
+
+                const osc2 = ctx.createOscillator();
+                const gain2 = ctx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(523.25, now + 0.35);
+                gain2.gain.setValueAtTime(0, now + 0.35);
+                gain2.gain.linearRampToValueAtTime(0.36 * vol, now + 0.38);
+                gain2.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+                osc2.connect(gain2);
+                gain2.connect(ctx.destination);
+                osc2.start(now + 0.35);
+                osc2.stop(now + 1.5);
+
+                setTimeout(resolve, 750);
             } else {
-                // Classic hospital chime (G5: 784 Hz -> E5: 659 Hz -> C5: 523 Hz)
+                // Classic hospital 3-tone melody (G5: 784 Hz -> E5: 659 Hz -> C5: 523 Hz)
                 const osc1 = ctx.createOscillator();
                 const gain1 = ctx.createGain();
                 osc1.type = 'sine';
                 osc1.frequency.setValueAtTime(783.99, now);
                 gain1.gain.setValueAtTime(0, now);
-                gain1.gain.linearRampToValueAtTime(0.28, now + 0.03);
+                gain1.gain.linearRampToValueAtTime(0.28 * vol, now + 0.03);
                 gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
                 osc1.connect(gain1);
                 gain1.connect(ctx.destination);
@@ -117,7 +162,7 @@ const soundManager = {
                 osc2.type = 'sine';
                 osc2.frequency.setValueAtTime(659.25, now + 0.25);
                 gain2.gain.setValueAtTime(0, now + 0.25);
-                gain2.gain.linearRampToValueAtTime(0.28, now + 0.28);
+                gain2.gain.linearRampToValueAtTime(0.28 * vol, now + 0.28);
                 gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
                 osc2.connect(gain2);
                 gain2.connect(ctx.destination);
@@ -129,7 +174,7 @@ const soundManager = {
                 osc3.type = 'sine';
                 osc3.frequency.setValueAtTime(523.25, now + 0.5);
                 gain3.gain.setValueAtTime(0, now + 0.5);
-                gain3.gain.linearRampToValueAtTime(0.32, now + 0.53);
+                gain3.gain.linearRampToValueAtTime(0.32 * vol, now + 0.53);
                 gain3.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
                 osc3.connect(gain3);
                 gain3.connect(ctx.destination);
@@ -155,7 +200,7 @@ const soundManager = {
             '5': 'ห้า', '6': 'หก', '7': 'เจ็ด', '8': 'แปด', '9': 'เก้า',
         };
 
-        const parts = queueNumber.toUpperCase().split('');
+        const parts = (queueNumber || '').toUpperCase().split('');
         const spoken = parts.map(char => {
             if (letterMap[char]) return letterMap[char];
             if (digitMap[char]) return digitMap[char];
@@ -174,8 +219,9 @@ const soundManager = {
 
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'th-TH';
-        utterance.rate = 0.92;
+        utterance.rate = this.speechRate || 1.0;
         utterance.pitch = 1.05;
+        utterance.volume = this.volume !== undefined ? this.volume : 0.85;
 
         const voices = window.speechSynthesis.getVoices();
         const thaiVoice = voices.find(v => v.lang === 'th-TH' || v.lang.startsWith('th'));
@@ -185,32 +231,50 @@ const soundManager = {
     },
 
     // Main Announcement function
-    announceQueue(queueNumber, type = 'call', extra = '') {
+    announceQueue(queueNumber, type = 'call', extra = '', patientName = '') {
         if (!this.enabled) return;
 
         const isUrgent = type === 'urgent';
         const spokenQueue = this.formatQueueForSpeech(queueNumber);
+        const namePart = (this.announceName && patientName) ? ` คุณ ${patientName}` : '';
 
         let phrase = '';
         if (type === 'urgent') {
-            phrase = `คิวด่วนพิเศษ ขอเชิญหมายเลข ${spokenQueue} ค่ะ`;
+            phrase = `คิวด่วนพิเศษ ขอเชิญหมายเลข ${spokenQueue}${namePart} ค่ะ`;
         } else if (type === 'recall') {
-            phrase = `ขอเชิญหมายเลข ${spokenQueue} อีกครั้งค่ะ`;
+            phrase = `ขอเชิญหมายเลข ${spokenQueue}${namePart} อีกครั้งค่ะ`;
         } else if (type === 'room') {
-            phrase = `ขอเชิญหมายเลข ${spokenQueue} ที่ ${extra} ค่ะ`;
+            phrase = `ขอเชิญหมายเลข ${spokenQueue}${namePart} ที่ ${extra} ค่ะ`;
         } else {
-            phrase = `ขอเชิญหมายเลข ${spokenQueue} ค่ะ`;
+            phrase = `ขอเชิญหมายเลข ${spokenQueue}${namePart} ค่ะ`;
         }
 
         // Play chime first, then voice
         this.playChime(isUrgent).then(() => {
             this.speakAnnouncement(phrase);
+
+            // Repeat announcement if repeatCount is set to 2
+            if (this.repeatCount === 2) {
+                setTimeout(() => {
+                    if (this.enabled) {
+                        this.speakAnnouncement(phrase);
+                    }
+                }, 4000);
+            }
         });
     },
 
-    toggle() {
-        this.enabled = !this.enabled;
+    toggle(forceState = null) {
+        this.enabled = forceState !== null ? forceState : !this.enabled;
         localStorage.setItem('queueSoundEnabled', String(this.enabled));
+        
+        // Sync with system settings if present
+        if (typeof getSystemSettings === 'function' && typeof saveSystemSettings === 'function') {
+            const cur = getSystemSettings();
+            cur.soundEnabled = this.enabled;
+            saveSystemSettings(cur, false);
+        }
+
         this.updateUI();
         if (this.enabled) {
             this.playChime(false);
@@ -225,6 +289,11 @@ const soundManager = {
         const iconOn = document.querySelector('.sound-icon-on');
         const iconOff = document.querySelector('.sound-icon-off');
         const text = document.getElementById('sound-status-text');
+        const settingSoundToggle = document.getElementById('setting-sound-enabled');
+
+        if (settingSoundToggle) {
+            settingSoundToggle.checked = this.enabled;
+        }
 
         if (btn) {
             if (this.enabled) {
@@ -886,7 +955,7 @@ function skipQueue(queueId) {
 function recallQueue(queueId) {
     const q = state.waitingQueue.find(q => q.id === queueId);
     if (q) {
-        soundManager.announceQueue(q.queueNumber, 'recall');
+        soundManager.announceQueue(q.queueNumber, 'recall', '', q.patientName);
         showToast(`📢 เรียกซ้ำคิว ${q.queueNumber} - ${q.patientName} (${q.department})`, 'success');
     }
 }
@@ -911,7 +980,7 @@ function callQueue(queueId) {
     });
 
     renderAll();
-    soundManager.announceQueue(patient.queueNumber, 'call');
+    soundManager.announceQueue(patient.queueNumber, 'call', '', patient.patientName);
     showToast(`📋 เรียกคิว ${patient.queueNumber} → ส่งตรวจแล็บ/Vitalsign (${patient.department})`, 'success');
 }
 
@@ -936,7 +1005,7 @@ function callUrgentQueue(queueId) {
     });
 
     renderAll();
-    soundManager.announceQueue(patient.queueNumber, 'urgent');
+    soundManager.announceQueue(patient.queueNumber, 'urgent', '', patient.patientName);
     showToast(`🚨 เรียกด่วน! คิว ${patient.queueNumber} - ${patient.patientName} (แทรกคิวส่งตรวจทันที)`, 'error');
 }
 
@@ -1340,6 +1409,8 @@ function switchPage(pageName, activeEl = null) {
         renderHistory();
     } else if (pageName === 'profile') {
         renderUserProfilePage();
+    } else if (pageName === 'settings') {
+        renderSettingsPage();
     }
 }
 
@@ -2550,6 +2621,8 @@ const DEFAULT_USER_PROFILE = {
     shift: 'กะเช้า (08:00 - 16:30 น.)',
     status: 'กำลังปฏิบัติหน้าที่',
     bio: 'ดูแลระบบจัดการคิว คัดกรองผู้ป่วยกลุ่มนัดหมายและ Walk-in ประจำจุดคัดกรองกลาง ประสานงานแพทย์และพยาบาลทุกห้องตรวจ พร้อมควบคุมการเรียกคิวผ่านระบบเสียงและหน้าจอแสดงผลดิจิทัล',
+    avatarType: 'emoji', // 'image' | 'emoji'
+    avatarImage: '',     // Base64 data URL
     avatarEmoji: '👨‍💼',
     avatarBg: '#006D6F',
     startDate: '15 มกราคม 2565'
@@ -2572,7 +2645,6 @@ function saveUserProfile(profileData) {
         localStorage.setItem('hospitalUserProfile', JSON.stringify(profileData));
         updateSidebarUserProfileDisplay(profileData);
         renderUserProfilePage(profileData);
-        showProfileToast('บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว!', 'success');
     } catch (e) {
         console.error('Error saving user profile to localStorage:', e);
         showProfileToast('เกิดข้อผิดพลาดในการบันทึกข้อมูล', 'error');
@@ -2603,10 +2675,16 @@ function updateSidebarUserProfileDisplay(profile = getUserProfile()) {
         avatarWrap.style.display = 'flex';
         avatarWrap.style.alignItems = 'center';
         avatarWrap.style.justifyContent = 'center';
-        avatarWrap.style.width = '34px';
-        avatarWrap.style.height = '34px';
+        avatarWrap.style.width = '36px';
+        avatarWrap.style.height = '36px';
         avatarWrap.style.flexShrink = '0';
-        avatarWrap.innerHTML = `<span style="font-size:1.15rem;line-height:1;">${profile.avatarEmoji || '👨‍💼'}</span>`;
+        avatarWrap.style.overflow = 'hidden';
+
+        if (profile.avatarType === 'image' && profile.avatarImage) {
+            avatarWrap.innerHTML = `<img src="${profile.avatarImage}" alt="${profile.firstName}" class="sidebar-avatar-img" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">`;
+        } else {
+            avatarWrap.innerHTML = `<span style="font-size:1.15rem;line-height:1;">${profile.avatarEmoji || '👨‍💼'}</span>`;
+        }
     }
 }
 
@@ -2645,11 +2723,27 @@ function renderUserProfilePage(profile = getUserProfile()) {
     const heroAvatar = document.getElementById('profile-main-avatar');
     if (heroAvatar) {
         heroAvatar.style.background = profile.avatarBg || '#006D6F';
-    }
 
-    const avatarEmoji = document.getElementById('avatar-emoji-display');
-    if (avatarEmoji) {
-        avatarEmoji.textContent = profile.avatarEmoji || '👨‍💼';
+        const overlayHtml = `
+            <div class="avatar-edit-overlay" title="คลิกเพื่อเปลี่ยนรูปภาพโปรไฟล์">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+            </div>
+        `;
+
+        if (profile.avatarType === 'image' && profile.avatarImage) {
+            heroAvatar.innerHTML = `
+                <img src="${profile.avatarImage}" alt="${profile.firstName}" class="avatar-img-display" id="avatar-img-display" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">
+                ${overlayHtml}
+            `;
+        } else {
+            heroAvatar.innerHTML = `
+                <span class="avatar-emoji-display" id="avatar-emoji-display">${profile.avatarEmoji || '👨‍💼'}</span>
+                ${overlayHtml}
+            `;
+        }
     }
 
     // 2. View Tab 1: Personal
@@ -2804,6 +2898,7 @@ function submitSaveUserProfile() {
     };
 
     saveUserProfile(updated);
+    showProfileToast('บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว!', 'success');
     setProfileMode('view');
 }
 
@@ -2827,9 +2922,14 @@ function copyProfileContactInfo() {
     }
 }
 
-function openAvatarSelectorModal() {
+// ============ AVATAR MODAL & UPLOAD LOGIC ============
+function openAvatarSelectorModal(tab = 'upload') {
     const modal = document.getElementById('avatar-modal');
-    if (modal) modal.style.display = 'flex';
+    if (modal) {
+        modal.style.display = 'flex';
+        switchAvatarModalTab(tab);
+        updateModalAvatarPreview();
+    }
 }
 
 function closeAvatarSelectorModal() {
@@ -2843,21 +2943,182 @@ function handleAvatarModalBackdrop(event) {
     }
 }
 
+function switchAvatarModalTab(tab) {
+    const isUpload = tab === 'upload';
+    const btnUpload = document.getElementById('tab-btn-avatar-upload');
+    const btnPreset = document.getElementById('tab-btn-avatar-preset');
+    const paneUpload = document.getElementById('avatar-pane-upload');
+    const panePreset = document.getElementById('avatar-pane-preset');
+
+    if (btnUpload) btnUpload.classList.toggle('active', isUpload);
+    if (btnPreset) btnPreset.classList.toggle('active', !isUpload);
+    if (paneUpload) paneUpload.style.display = isUpload ? 'block' : 'none';
+    if (panePreset) panePreset.style.display = !isUpload ? 'block' : 'none';
+}
+
+function updateModalAvatarPreview(profile = getUserProfile()) {
+    const previewCircle = document.getElementById('avatar-modal-preview');
+    const previewEmoji = document.getElementById('avatar-preview-emoji');
+    const previewImg = document.getElementById('avatar-preview-img');
+    const previewStatus = document.getElementById('avatar-preview-status');
+    const btnRemove = document.getElementById('btn-remove-avatar-photo');
+
+    if (previewCircle) {
+        previewCircle.style.background = profile.avatarBg || '#006D6F';
+    }
+
+    if (profile.avatarType === 'image' && profile.avatarImage) {
+        if (previewImg) {
+            previewImg.src = profile.avatarImage;
+            previewImg.style.display = 'block';
+        }
+        if (previewEmoji) previewEmoji.style.display = 'none';
+        if (previewStatus) previewStatus.textContent = 'ใช้รูปถ่ายส่วนตัว (Custom Photo)';
+        if (btnRemove) btnRemove.style.display = 'inline-flex';
+    } else {
+        if (previewImg) {
+            previewImg.src = '';
+            previewImg.style.display = 'none';
+        }
+        if (previewEmoji) {
+            previewEmoji.textContent = profile.avatarEmoji || '👨‍💼';
+            previewEmoji.style.display = 'block';
+        }
+        if (previewStatus) previewStatus.textContent = 'ใช้ไอคอนอิโมจิ';
+        if (btnRemove) btnRemove.style.display = 'none';
+    }
+
+    // Update color dots active state
+    document.querySelectorAll('#color-palette-options .color-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.style.background === (profile.avatarBg || '#006D6F'));
+    });
+}
+
+function triggerAvatarFileInput() {
+    const input = document.getElementById('avatar-file-input');
+    if (input) {
+        input.value = ''; // Reset to allow re-selection
+        input.click();
+    }
+}
+
+function handleAvatarFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (file) {
+        processAndSaveAvatarFile(file);
+    }
+}
+
+function handleAvatarDragOver(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const dropzone = document.getElementById('avatar-dropzone');
+    if (dropzone) dropzone.classList.add('drag-over');
+}
+
+function handleAvatarDragLeave(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const dropzone = document.getElementById('avatar-dropzone');
+    if (dropzone) dropzone.classList.remove('drag-over');
+}
+
+function handleAvatarDrop(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const dropzone = document.getElementById('avatar-dropzone');
+    if (dropzone) dropzone.classList.remove('drag-over');
+
+    const dt = event.dataTransfer;
+    if (dt && dt.files && dt.files.length > 0) {
+        processAndSaveAvatarFile(dt.files[0]);
+    }
+}
+
+function processAndSaveAvatarFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+        showProfileToast('กรุณาเลือกไฟล์รูปภาพ (JPG, PNG, WebP)', 'error');
+        return;
+    }
+
+    // Check size limit (< 12MB)
+    if (file.size > 12 * 1024 * 1024) {
+        showProfileToast('ไฟล์รูปภาพมีขนาดใหญ่เกินไป (ไม่เกิน 12MB)', 'error');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            try {
+                // Compress & square-crop image via canvas for crisp avatar quality
+                const maxDim = 400;
+                const width = img.width;
+                const height = img.height;
+
+                // Center crop square
+                const minDim = Math.min(width, height);
+                const startX = (width - minDim) / 2;
+                const startY = (height - minDim) / 2;
+
+                const canvas = document.createElement('canvas');
+                const targetDim = Math.min(minDim, maxDim);
+                canvas.width = targetDim;
+                canvas.height = targetDim;
+
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, startX, startY, minDim, minDim, 0, 0, targetDim, targetDim);
+
+                // Export optimized data URL
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+                const profile = getUserProfile();
+                profile.avatarType = 'image';
+                profile.avatarImage = dataUrl;
+                saveUserProfile(profile);
+                updateModalAvatarPreview(profile);
+                showProfileToast('อัปโหลดรูปภาพโปรไฟล์เรียบร้อยแล้ว!', 'success');
+            } catch (err) {
+                console.error('Error processing avatar image:', err);
+                showProfileToast('เกิดข้อผิดพลาดในการประมวลผลรูปภาพ', 'error');
+            }
+        };
+        img.onerror = function() {
+            showProfileToast('ไม่สามารถอ่านไฟล์รูปภาพได้', 'error');
+        };
+        img.src = e.target.result;
+    };
+    reader.onerror = function() {
+        showProfileToast('เกิดข้อผิดพลาดในการอ่านไฟล์', 'error');
+    };
+    reader.readAsDataURL(file);
+}
+
+function removeCustomAvatarImage() {
+    const profile = getUserProfile();
+    profile.avatarType = 'emoji';
+    profile.avatarImage = '';
+    saveUserProfile(profile);
+    updateModalAvatarPreview(profile);
+    showProfileToast('เปลี่ยนกลับมาใช้ไอคอนเรียบร้อยแล้ว', 'info');
+}
+
 function chooseAvatarPreset(emoji) {
     const current = getUserProfile();
+    current.avatarType = 'emoji';
     current.avatarEmoji = emoji;
     saveUserProfile(current);
-    closeAvatarSelectorModal();
+    updateModalAvatarPreview(current);
+    showProfileToast(`เปลี่ยนไอคอนเป็น ${emoji} เรียบร้อยแล้ว`, 'success');
 }
 
 function chooseAvatarBg(color) {
     const current = getUserProfile();
     current.avatarBg = color;
     saveUserProfile(current);
-
-    document.querySelectorAll('.color-dot').forEach(dot => {
-        dot.classList.toggle('active', dot.style.background === color);
-    });
+    updateModalAvatarPreview(current);
 }
 
 function showProfileToast(message, type = 'success') {
@@ -2881,6 +3142,303 @@ function initUserProfile() {
     renderUserProfilePage(profile);
 }
 
+// ============ SYSTEM SETTINGS MANAGEMENT ============
+const DEFAULT_SYSTEM_SETTINGS = {
+    // 1. Sound & Voice
+    soundEnabled: true,
+    soundVolume: 85,
+    speechRate: 1.0,
+    chimeType: 'hospital',
+    voiceAnnounceName: true,
+    repeatCount: 1,
+
+    // 2. Queue Rules & Timing
+    lateThresholdMins: 30,
+    avgServiceTimeMins: 15,
+    allowUrgentQueue: true,
+    smartRoomMatch: true,
+
+    // 3. Hospital & Station
+    hospitalName: 'โรงพยาบาลกรุงเทพเมดิคอล เซ็นเตอร์',
+    hospitalBranch: 'สาขาหลัก (อาคารผู้ป่วยนอก OPD)',
+    stationName: 'จุดคัดกรองและจัดการคิวกลาง (Counter 1)',
+    hospitalPhone: '02-123-4567 ต่อ 101',
+
+    // 4. Display & Kiosk
+    showCompletedHistory: true,
+    kioskRefreshIntervalSec: 30,
+    kioskAnnouncementBanner: 'กรุณารอเรียกหมายเลขคิวของท่าน และตรวจสอบห้องตรวจที่ระบุบนหน้าจอ'
+};
+
+function getSystemSettings() {
+    try {
+        const saved = localStorage.getItem('hospitalSystemSettings');
+        if (saved) {
+            return { ...DEFAULT_SYSTEM_SETTINGS, ...JSON.parse(saved) };
+        }
+    } catch (e) {
+        console.error('Error reading system settings:', e);
+    }
+    return { ...DEFAULT_SYSTEM_SETTINGS };
+}
+
+function saveSystemSettings(settings, notify = true) {
+    try {
+        localStorage.setItem('hospitalSystemSettings', JSON.stringify(settings));
+        
+        // Apply settings to soundManager
+        if (typeof soundManager !== 'undefined' && soundManager) {
+            soundManager.enabled = settings.soundEnabled;
+            soundManager.volume = (settings.soundVolume || 85) / 100;
+            soundManager.speechRate = parseFloat(settings.speechRate) || 1.0;
+            soundManager.chimeType = settings.chimeType || 'hospital';
+            soundManager.announceName = settings.voiceAnnounceName;
+            soundManager.repeatCount = parseInt(settings.repeatCount, 10) || 1;
+            soundManager.updateUI();
+        }
+
+        if (notify) {
+            showProfileToast('บันทึกการตั้งค่าระบบเรียบร้อยแล้ว!', 'success');
+        }
+    } catch (e) {
+        console.error('Error saving system settings:', e);
+        if (notify) {
+            showProfileToast('เกิดข้อผิดพลาดในการบันทึกการตั้งค่า', 'error');
+        }
+    }
+}
+
+function updateSettingVolumeText(val) {
+    const el = document.getElementById('setting-vol-text');
+    if (el) el.textContent = `${val}%`;
+}
+
+function renderSettingsPage() {
+    const settings = getSystemSettings();
+
+    // 1. Sound
+    const soundToggle = document.getElementById('setting-sound-enabled');
+    if (soundToggle) soundToggle.checked = settings.soundEnabled;
+
+    const volSlider = document.getElementById('setting-sound-volume');
+    if (volSlider) {
+        volSlider.value = settings.soundVolume;
+        updateSettingVolumeText(settings.soundVolume);
+    }
+
+    const speechRate = document.getElementById('setting-speech-rate');
+    if (speechRate) speechRate.value = String(settings.speechRate);
+
+    const chimeTone = document.getElementById('setting-chime-tone');
+    if (chimeTone) chimeTone.value = settings.chimeType;
+
+    const announceName = document.getElementById('setting-announce-name');
+    if (announceName) announceName.checked = settings.voiceAnnounceName;
+
+    const repeatCount = document.getElementById('setting-repeat-count');
+    if (repeatCount) repeatCount.value = String(settings.repeatCount);
+
+    // 2. Queue Rules
+    const lateThreshold = document.getElementById('setting-late-threshold');
+    if (lateThreshold) lateThreshold.value = String(settings.lateThresholdMins);
+
+    const avgService = document.getElementById('setting-avg-service');
+    if (avgService) avgService.value = String(settings.avgServiceTimeMins);
+
+    const allowUrgent = document.getElementById('setting-allow-urgent');
+    if (allowUrgent) allowUrgent.checked = settings.allowUrgentQueue;
+
+    const smartRoom = document.getElementById('setting-smart-room');
+    if (smartRoom) smartRoom.checked = settings.smartRoomMatch;
+
+    // 3. Hospital Info
+    const hospName = document.getElementById('setting-hosp-name');
+    if (hospName) hospName.value = settings.hospitalName;
+
+    const hospBranch = document.getElementById('setting-hosp-branch');
+    if (hospBranch) hospBranch.value = settings.hospitalBranch;
+
+    const stationName = document.getElementById('setting-station-name');
+    if (stationName) stationName.value = settings.stationName;
+
+    const hospPhone = document.getElementById('setting-hosp-phone');
+    if (hospPhone) hospPhone.value = settings.hospitalPhone;
+
+    // 4. Display
+    const showCompleted = document.getElementById('setting-show-completed');
+    if (showCompleted) showCompleted.checked = settings.showCompletedHistory;
+
+    const refreshInterval = document.getElementById('setting-refresh-interval');
+    if (refreshInterval) refreshInterval.value = String(settings.kioskRefreshIntervalSec);
+
+    const bannerText = document.getElementById('setting-banner-text');
+    if (bannerText) bannerText.value = settings.kioskAnnouncementBanner;
+}
+
+function saveSystemSettingsFromUI() {
+    const getVal = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+    };
+    const getCheck = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.checked : false;
+    };
+
+    const current = getSystemSettings();
+    const updated = {
+        ...current,
+        soundEnabled: getCheck('setting-sound-enabled'),
+        soundVolume: parseInt(getVal('setting-sound-volume'), 10) || 85,
+        speechRate: parseFloat(getVal('setting-speech-rate')) || 1.0,
+        chimeType: getVal('setting-chime-tone') || 'hospital',
+        voiceAnnounceName: getCheck('setting-announce-name'),
+        repeatCount: parseInt(getVal('setting-repeat-count'), 10) || 1,
+
+        lateThresholdMins: parseInt(getVal('setting-late-threshold'), 10) || 30,
+        avgServiceTimeMins: parseInt(getVal('setting-avg-service'), 10) || 15,
+        allowUrgentQueue: getCheck('setting-allow-urgent'),
+        smartRoomMatch: getCheck('setting-smart-room'),
+
+        hospitalName: getVal('setting-hosp-name') || current.hospitalName,
+        hospitalBranch: getVal('setting-hosp-branch') || current.hospitalBranch,
+        stationName: getVal('setting-station-name') || current.stationName,
+        hospitalPhone: getVal('setting-hosp-phone') || current.hospitalPhone,
+
+        showCompletedHistory: getCheck('setting-show-completed'),
+        kioskRefreshIntervalSec: parseInt(getVal('setting-refresh-interval'), 10) || 30,
+        kioskAnnouncementBanner: getVal('setting-banner-text') || current.kioskAnnouncementBanner
+    };
+
+    saveSystemSettings(updated);
+}
+
+function testQueueSoundAnnouncement() {
+    const chimeSelect = document.getElementById('setting-chime-tone');
+    const chimeType = chimeSelect ? chimeSelect.value : 'hospital';
+    const announceName = document.getElementById('setting-announce-name')?.checked !== false;
+
+    // Temporarily apply UI tone for preview
+    const origTone = soundManager.chimeType;
+    soundManager.chimeType = chimeType;
+    soundManager.announceName = announceName;
+
+    soundManager.announceQueue('A001', 'room', 'ห้องตรวจที่ 1', 'สมชาย มั่นคง');
+
+    showProfileToast('🔔 กำลังเล่นตัวอย่างเสียงประกาศจำลอง...', 'info');
+
+    // Restore after test
+    setTimeout(() => {
+        soundManager.chimeType = origTone;
+    }, 4500);
+}
+
+function exportSystemDataBackup() {
+    try {
+        const backupData = {
+            exportDate: new Date().toISOString(),
+            version: '2.5',
+            state: state,
+            appointments: typeof appointments !== 'undefined' ? appointments : [],
+            userProfile: getUserProfile(),
+            systemSettings: getSystemSettings(),
+        };
+
+        const jsonStr = JSON.stringify(backupData, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        
+        const now = new Date();
+        const dateStr = now.toISOString().slice(0, 10).replace(/-/g, '');
+        const timeStr = now.toTimeString().slice(0, 5).replace(/:/g, '');
+        const filename = `hospital_queue_backup_${dateStr}_${timeStr}.json`;
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showProfileToast('ส่งออกไฟล์สำรองข้อมูลสำเร็จ!', 'success');
+    } catch (e) {
+        console.error('Error exporting backup:', e);
+        showProfileToast('เกิดข้อผิดพลาดในการส่งออกข้อมูล', 'error');
+    }
+}
+
+function handleImportSystemData(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (!data || typeof data !== 'object') {
+                throw new Error('Invalid JSON structure');
+            }
+
+            if (data.state) {
+                Object.assign(state, data.state);
+                saveState();
+            }
+            if (data.appointments && typeof appointments !== 'undefined') {
+                appointments = data.appointments;
+                saveAppointments();
+            }
+            if (data.userProfile) {
+                saveUserProfile(data.userProfile);
+            }
+            if (data.systemSettings) {
+                saveSystemSettings(data.systemSettings, false);
+            }
+
+            renderAll();
+            renderSettingsPage();
+            showProfileToast('นำเข้าและกู้คืนข้อมูลสำเร็จเรียบร้อยแล้ว!', 'success');
+        } catch (err) {
+            console.error('Error importing JSON:', err);
+            showProfileToast('ไฟล์ JSON ไม่ถูกต้องหรือไม่รองรับ', 'error');
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = ''; // Reset
+}
+
+function confirmResetDailyQueue() {
+    if (confirm('ยืนยันการรีเซ็ตคิวประจำวัน?\n\nระบบจะทำการล้างคิวรอตรวจของวันนี้ และรีเซ็ตยอดคิวที่ให้บริการเสร็จสิ้นเป็น 0 เพื่อเริ่มวันใหม่')) {
+        state.waitingQueue = [];
+        state.labQueue = [];
+        state.completedToday = 0;
+        state.rooms.forEach(r => { r.patient = null; });
+        saveState();
+        renderAll();
+        showProfileToast('รีเซ็ตคิวเพื่อเริ่มวันใหม่เรียบร้อยแล้ว!', 'success');
+    }
+}
+
+function confirmFactoryReset() {
+    if (confirm('⚠️ คำเตือน: คุณต้องการคืนค่าเริ่มต้นจากโรงงานทั้งหมดหรือไม่?\n\nข้อมูลคิว นัดหมาย โปรไฟล์ และการตั้งค่าทั้งหมดจะถูกล้างและกลับสู่ค่าเริ่มต้น')) {
+        localStorage.removeItem('hospitalQueueState');
+        localStorage.removeItem('hospitalAppointments');
+        localStorage.removeItem('hospitalUserProfile');
+        localStorage.removeItem('hospitalSystemSettings');
+        localStorage.removeItem('queueSoundEnabled');
+        
+        showProfileToast('กำลังคืนค่าเริ่มต้นระบบ...', 'info');
+        setTimeout(() => {
+            window.location.reload();
+        }, 1000);
+    }
+}
+
+function initSystemSettings() {
+    const settings = getSystemSettings();
+    saveSystemSettings(settings, false);
+}
+
 // ============ INIT ============
 document.addEventListener('DOMContentLoaded', () => {
     // Restore sidebar collapse preference
@@ -2899,6 +3457,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     initAppointments();
     initUserProfile();
+    initSystemSettings();
     initEventListeners();
     updateDateTime();
     soundManager.init();
